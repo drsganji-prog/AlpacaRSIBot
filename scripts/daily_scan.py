@@ -17,7 +17,9 @@ Environment:
 """
 
 import datetime as dt
+import email.utils
 import json
+import xml.etree.ElementTree as ET
 import os
 import re
 import sys
@@ -199,13 +201,55 @@ def upcoming_date(text, today):
 
 # ---------- Benzinga ----------
 
-def benzinga_headlines(now_la):
-    """Benzinga headlines since the previous afternoon (since Friday afternoon on Mondays)."""
-    hours = 68 if now_la.weekday() == 0 else 20
-    items, seen = [], set()
-    for it in news(days=hours / 24, pages=4):
-        if (it.get("source") or "").lower() != "benzinga":
+BENZINGA_RSS = "https://www.benzinga.com/feed"
+
+
+def benzinga_rss(since):
+    """Benzinga's public RSS feed. Returns [] if the feed can't be reached."""
+    req = urllib.request.Request(BENZINGA_RSS, headers={"User-Agent": "Mozilla/5.0 (morning-scan)"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            root = ET.fromstring(resp.read())
+    except Exception as e:  # noqa: BLE001
+        print("Benzinga RSS unavailable:", e)
+        return []
+    out = []
+    for item in root.iter("item"):
+        try:
+            created = email.utils.parsedate_to_datetime(item.findtext("pubDate") or "")
+            created = created.astimezone(dt.timezone.utc)
+        except (TypeError, ValueError):
+            created = dt.datetime.now(dt.timezone.utc)
+        if created < since:
             continue
+        cats = [(c.text or "").strip() for c in item.findall("category")]
+        out.append({
+            "headline": (item.findtext("title") or "").strip(),
+            "url": item.findtext("link"),
+            "symbols": [c for c in cats if SYMBOL_RE.match(c)],
+            "summary": "",
+            "created_at": created.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source": "Benzinga",
+        })
+    print(f"Benzinga RSS: {len(out)} items")
+    return out
+
+
+def benzinga_headlines(now_la):
+    """Headlines since the previous afternoon (since Friday afternoon on Mondays).
+
+    Benzinga's RSS feed first, then Alpaca's news API (its provider is now fiscal.ai).
+    Each item keeps its real source.
+    """
+    hours = 68 if now_la.weekday() == 0 else 20
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=hours)
+    items, seen = [], set()
+    try:
+        alpaca = news(days=hours / 24, pages=4)
+    except urllib.error.HTTPError as e:
+        print("Alpaca news unavailable:", e.code)
+        alpaca = []
+    for it in benzinga_rss(since) + alpaca:
         headline = (it.get("headline") or "").strip()
         key = headline.lower()
         if not headline or key in seen or FILLER.search(headline):
@@ -218,6 +262,7 @@ def benzinga_headlines(now_la):
             "symbols": symbols,
             "tags": classify(headline + ". " + (it.get("summary") or "")),
             "createdAt": it["created_at"],
+            "source": it.get("source") or "News",
         })
         if len(items) >= MAX_HEADLINES:
             break
@@ -475,18 +520,29 @@ def send_notification(r):
     lines.append("📉 RSI oversold: " + (", ".join(f"{x['symbol']} {x['rsi']:.0f}" for x in r["oversold"][:5]) or "none"))
     lines.append("📈 Top gainers (prev. session): " + short(r["gainers"]))
     for n in r["benzinga"][:3]:
-        lines.append("📰 " + n["headline"][:110])
+        lines.append(f"📰 {n['headline'][:110]} ({n['source']})")
 
-    email = os.environ.get("REPORT_EMAIL", "").strip()
-    req = urllib.request.Request(
-        "https://ntfy.sh/" + urllib.parse.quote(topic),
-        data="\n".join(lines).encode("utf-8"),
-        headers={"Title": "Morning scan " + r["generatedLocal"], "Tags": "chart_with_upwards_trend",
-                 **({"Email": email} if email else {})},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        print("Notification sent:", resp.status)
+    report_email = os.environ.get("REPORT_EMAIL", "").strip()
+
+    def post(with_email):
+        headers = {"Title": "Morning scan " + r["generatedLocal"], "Tags": "chart_with_upwards_trend"}
+        if with_email:
+            headers["Email"] = report_email
+        req = urllib.request.Request(
+            "https://ntfy.sh/" + urllib.parse.quote(topic),
+            data="\n".join(lines).encode("utf-8"), headers=headers, method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            print("Notification sent:", resp.status, "(with email)" if with_email else "")
+
+    try:
+        post(bool(report_email))
+    except urllib.error.HTTPError as e:
+        print(f"::warning::ntfy rejected the notification ({e.code}): {e.read().decode()[:200]}")
+        if not report_email:
+            raise
+        print("Retrying without the email option.")
+        post(False)
 
 
 if __name__ == "__main__":
