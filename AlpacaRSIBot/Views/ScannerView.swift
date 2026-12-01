@@ -159,7 +159,7 @@ struct ScannerView: View {
         Section {
             if let setups = m.setups {
                 if setups.isEmpty {
-                    Text("No ticker had Benzinga news lining up with a bot signal.").foregroundStyle(.secondary)
+                    Text("No ticker had news lining up with a bot signal.").foregroundStyle(.secondary)
                 }
                 ForEach(setups) { setup in
                     SetupRow(setup: setup)
@@ -172,18 +172,20 @@ struct ScannerView: View {
                 Text("Appears after the next 6:15 AM scan.").foregroundStyle(.secondary)
             }
         } header: {
-            Text("⭐ Top setups: Benzinga + bot")
+            Text("⭐ Top setups: news + bot")
         } footer: {
-            Text("Tickers where a Benzinga headline lines up with an RSI extreme, a big move or a catalyst. Signals only, not advice. Prices are from the last close.")
+            Text("Tickers where a news headline lines up with an RSI extreme, a big move or a catalyst. Signals only, not advice. Prices are from the last close.")
         }
     }
 
-    /// Live headlines when the Alpaca keys work; otherwise the ones saved by the 6:15 AM scan.
+    /// The 6:15 scan's headlines when they include Benzinga's feed; otherwise live Alpaca news.
     private func benzingaSection(_ m: MorningScan?) -> some View {
         let live = scanner.liveHeadlines
         let saved = m?.benzinga ?? []
+        let savedHasBenzinga = saved.contains { ($0.source ?? "").lowercased() == "benzinga" }
+        let useLive = !live.isEmpty && (!savedHasBenzinga || saved.isEmpty)
         return Section {
-            if !live.isEmpty {
+            if useLive {
                 ForEach(live.prefix(30)) { item in
                     NewsRow(news: item, bot: botLookup(m))
                 }
@@ -196,9 +198,9 @@ struct ScannerView: View {
                     .font(.footnote).foregroundStyle(.secondary)
             }
         } header: {
-            Text(live.isEmpty ? "📰 Benzinga headlines (from 6:15 scan)" : "📰 Benzinga headlines (live)")
+            Text(useLive ? "📰 Headlines (live, Alpaca news)" : "📰 Headlines incl. Benzinga (6:15 scan)")
         } footer: {
-            Text("Benzinga newswire via Alpaca. Evergreen filler like “if you invested $100” is hidden. Tap a headline to open it.")
+            Text("Benzinga's RSS feed when the 6:15 scan can reach it, plus Alpaca's news feed (its provider is now fiscal.ai). Filler like “if you invested $100” is hidden. Tap a headline to open it.")
         }
     }
 
@@ -391,6 +393,9 @@ struct BenzingaRow: View {
                 ForEach(item.tags ?? [], id: \.self) { TagChip(text: $0) }
                 Text(item.symbols.prefix(4).joined(separator: ", "))
                     .font(.caption.bold())
+                if let source = item.source {
+                    Text(source).font(.caption2).foregroundStyle(.secondary)
+                }
                 Spacer()
                 if let date = parseISODate(item.createdAt) {
                     Text(date, style: .relative).font(.caption2).foregroundStyle(.secondary)
@@ -474,6 +479,9 @@ struct NewsRow: View {
                 ForEach(news.tags, id: \.self) { TagChip(text: $0) }
                 Text(news.item.symbols.prefix(4).joined(separator: ", "))
                     .font(.caption.bold())
+                if let source = news.item.source {
+                    Text(source).font(.caption2).foregroundStyle(.secondary)
+                }
                 Spacer()
                 if let date = news.item.date {
                     Text(date, style: .relative).font(.caption2).foregroundStyle(.secondary)
