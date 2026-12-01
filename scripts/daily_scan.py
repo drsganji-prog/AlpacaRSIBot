@@ -1,13 +1,19 @@
-"""Morning scan: market + biotech + FDA catalyst calendar.
+"""Morning scan: market + biotech + FDA catalyst calendar + Benzinga headlines.
 
 Runs on GitHub Actions (see .github/workflows/daily-scan.yml). Uses only the
 Python standard library. Writes scan/latest.json (read by the iPhone app) and
 sends a summary push notification through ntfy.sh if NTFY_TOPIC is set.
 
+Benzinga headlines come from Alpaca's news API, which is Benzinga's newswire,
+so the same Alpaca keys cover them. Each headline is cross-checked against the
+bot's RSI / price data, and tickers where news lines up with a bot signal are
+ranked as "setups".
+
 Environment:
   ALPACA_KEY_ID, ALPACA_SECRET  Alpaca API keys (paper keys work)
   NTFY_TOPIC                    ntfy topic name for iPhone notifications (optional)
-  FORCE=true                    run even if it isn't 6 AM in Los Angeles
+  REPORT_EMAIL                  also email the summary through ntfy (optional)
+  FORCE=true                    run even if it isn't the 6 AM Los Angeles run
 """
 
 import datetime as dt
@@ -29,6 +35,9 @@ MIN_PRICE = 5.0
 BIOTECH_MIN_PRICE = 1.0
 OVERSOLD, OVERBOUGHT = 30.0, 70.0
 UNUSUAL_RV, UNUSUAL_MOVE = 2.0, 5.0
+STOP_PCT = 5.0                       # matches the bot's stop-loss
+MAX_HEADLINES = 40
+MAX_SETUPS = 6
 
 RSI_UNIVERSE = (
     "SPY QQQ IWM AAPL MSFT NVDA AMZN GOOGL META TSLA AVGO AMD NFLX COST JPM V MA UNH LLY XOM "
@@ -49,7 +58,16 @@ CATALYST_RULES = [
                "primary endpoint", "readout", "pivotal"]),
     ("M&A", ["to acquire", "acquisition", "merger", "buyout", "takeover"]),
     ("Offering", ["public offering", "private placement", "priced offering", "registered direct"]),
+    ("Upgrade", ["upgrade", "upgrades", "raises price target", "initiates coverage", "begins coverage"]),
+    ("Downgrade", ["downgrade", "downgrades", "lowers price target", "turns bearish", "cuts price target"]),
+    ("Earnings", ["earnings", "q1 ", "q2 ", "q3 ", "q4 ", "quarterly results", "guidance", "eps"]),
 ]
+# Benzinga evergreen pieces that carry no trading information.
+FILLER = re.compile(
+    r"if you (had )?invested|would be worth|would have this much|how to earn \$|here'?s how much|"
+    r"\$\d[\d,]* invested in|how .+ stacks up against",
+    re.I,
+)
 MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], start=1)}
 DATE_RE = re.compile(
@@ -57,6 +75,7 @@ DATE_RE = re.compile(
     r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d\d))?", re.I)
 FORWARD_WORDS = ["pdufa", "target action date", "goal date", "advisory committee", "expected",
                  "anticipated", "scheduled", "will present", "to present"]
+SYMBOL_RE = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
 
 
 # ---------- Alpaca ----------
@@ -91,12 +110,21 @@ def daily_bars(symbols, days=90):
     return out
 
 
-def news(symbols=None, days=3):
+def news(symbols=None, days=3.0, pages=1):
     start = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    params = {"start": start, "limit": 50, "sort": "desc"}
-    if symbols:
-        params["symbols"] = ",".join(symbols)
-    return get("/v1beta1/news", params).get("news", [])
+    out, token = [], None
+    for _ in range(pages):
+        params = {"start": start, "limit": 50, "sort": "desc"}
+        if symbols:
+            params["symbols"] = ",".join(symbols)
+        if token:
+            params["page_token"] = token
+        data = get("/v1beta1/news", params)
+        out.extend(data.get("news", []))
+        token = data.get("next_page_token")
+        if not token:
+            break
+    return out
 
 
 # ---------- Math ----------
@@ -169,14 +197,135 @@ def upcoming_date(text, today):
     return None
 
 
+# ---------- Benzinga ----------
+
+def benzinga_headlines(now_la):
+    """Benzinga headlines since the previous afternoon (since Friday afternoon on Mondays)."""
+    hours = 68 if now_la.weekday() == 0 else 20
+    items, seen = [], set()
+    for it in news(days=hours / 24, pages=4):
+        if (it.get("source") or "").lower() != "benzinga":
+            continue
+        headline = (it.get("headline") or "").strip()
+        key = headline.lower()
+        if not headline or key in seen or FILLER.search(headline):
+            continue
+        seen.add(key)
+        symbols = [s for s in it.get("symbols", []) if SYMBOL_RE.match(s)][:5]
+        items.append({
+            "headline": headline,
+            "url": it.get("url"),
+            "symbols": symbols,
+            "tags": classify(headline + ". " + (it.get("summary") or "")),
+            "createdAt": it["created_at"],
+        })
+        if len(items) >= MAX_HEADLINES:
+            break
+    return items
+
+
+def bot_snapshot(row):
+    return {k: row.get(k) for k in ("symbol", "price", "changePct", "rsi", "tags")}
+
+
+def build_setups(headlines, rows, catalysts):
+    """Rank tickers where Benzinga news lines up with a bot signal."""
+    soon = {}
+    for c in catalysts:
+        if c["daysAway"] <= 3:
+            soon.setdefault(c["ticker"], c)
+
+    by_symbol = {}
+    for n in headlines:
+        for s in n["symbols"][:3]:
+            d = by_symbol.setdefault(s, {"headlines": [], "tags": set(), "count": 0})
+            d["count"] += 1
+            d["tags"].update(n["tags"])
+            if len(d["headlines"]) < 2:
+                d["headlines"].append(n["headline"])
+
+    setups = []
+    for sym, d in by_symbol.items():
+        row = rows.get(sym)
+        if not row or (row.get("price") or 0) < MIN_PRICE:
+            continue
+        score, reasons, bias = min(d["count"], 3), [], None
+        r, chg = row.get("rsi"), row.get("changePct") or 0.0
+        if r is not None and r <= OVERSOLD:
+            score += 4
+            bias = "Long watch"
+            reasons.append(f"Bot: RSI {r:.0f} oversold (buy zone ≤{OVERSOLD:.0f})")
+        elif r is not None and r >= OVERBOUGHT:
+            score += 3
+            bias = "Fade watch"
+            reasons.append(f"Bot: RSI {r:.0f} overbought (sell zone ≥{OVERBOUGHT:.0f})")
+        if abs(chg) >= UNUSUAL_MOVE:
+            score += 2
+            bias = bias or "Momentum"
+            reasons.append(f"Moved {chg:+.1f}% last session" +
+                           (f" on {row['relVolume']:.1f}x volume" if row.get("relVolume") else ""))
+        if sym in soon:
+            c = soon[sym]
+            score += 2
+            bias = bias or "Catalyst"
+            when = "today" if c["daysAway"] == 0 else f"in {c['daysAway']}d"
+            reasons.append(f"{c['type']} {when}")
+        for t in ("M&A", "FDA", "Upgrade", "Downgrade"):
+            if t in d["tags"]:
+                score += 1
+                bias = bias or ("Deal" if t == "M&A" else "News")
+                reasons.append(f"{t} headline")
+        if not bias:
+            continue
+        if "M&A" in d["tags"] and chg >= 15:
+            bias = "Deal (pinned)"
+            reasons.append("Likely a buyout target: price tends to stick near the deal price")
+        reasons.insert(0, f"{d['count']} Benzinga headline(s)")
+        price = row.get("price")
+        setups.append({
+            "symbol": sym,
+            "bias": bias,
+            "score": score,
+            "price": price,
+            "changePct": chg,
+            "rsi": r,
+            "reasons": reasons,
+            "headlines": d["headlines"],
+            "stopPrice": round(price * (1 - STOP_PCT / 100), 2) if price and bias == "Long watch" else None,
+        })
+    setups.sort(key=lambda s: -s["score"])
+    return setups[:MAX_SETUPS]
+
+
 # ---------- Main ----------
 
+def already_ran_today(today):
+    path = ROOT / "scan" / "latest.json"
+    try:
+        gen = json.loads(path.read_text()).get("generated", "")
+        return dt.datetime.fromisoformat(gen).astimezone(LA).date() == today
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def main():
+    missing = [k for k in ("ALPACA_KEY_ID", "ALPACA_SECRET") if not os.environ.get(k, "").strip()]
+    if missing:
+        print("::error::Missing GitHub secret(s): " + ", ".join(missing) +
+              ". Add them under Settings → Secrets and variables → Actions.")
+        sys.exit(1)
+
     now_la = dt.datetime.now(LA)
-    if os.environ.get("FORCE", "").lower() != "true" and now_la.hour != 6:
-        print(f"It's {now_la:%H:%M} in Los Angeles, not the 6 AM run; skipping (DST guard).")
-        return
     today = now_la.date()
+    if os.environ.get("FORCE", "").lower() != "true":
+        # Two cron entries cover PST and PDT. GitHub can start runs late, so accept 6-7 AM
+        # and skip if today's scan already exists.
+        if now_la.hour not in (6, 7):
+            print(f"It's {now_la:%H:%M} in Los Angeles, not the 6 AM run; skipping (DST guard).")
+            return
+        if already_ran_today(today):
+            print("Today's scan already exists; skipping.")
+            return
 
     # Catalyst calendar from the repo
     cal_path = ROOT / "catalysts.json"
@@ -257,10 +406,29 @@ def main():
     bio_unusual = [r for r in bio_rows if "🔥 Unusual" in r["tags"]]
     bio_top = sorted(bio_rows, key=lambda r: -abs(r["changePct"]))[:10]
 
+    # Benzinga headlines, cross-checked against the bot's data
+    try:
+        headlines = benzinga_headlines(now_la)
+    except urllib.error.HTTPError as e:
+        print("Benzinga headlines unavailable:", e.code)
+        headlines = []
+    need = sorted({s for n in headlines for s in n["symbols"][:3]} - set(bars))[:150]
+    if need:
+        try:
+            bars.update(daily_bars(need))
+        except urllib.error.HTTPError as e:
+            print("Couldn't load bars for some headline tickers:", e.code)
+    rows = {s: r for s, b in bars.items() if (r := make_row(s, b))}
+    for n in headlines:
+        n["bot"] = [bot_snapshot(rows[s]) for s in n["symbols"][:3] if s in rows]
+    setups = build_setups(headlines, rows, catalysts)
+
     result = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "generatedLocal": now_la.strftime("%a %b %-d, %-I:%M %p PT"),
         "calendarUpdated": calendar.get("updated"),
+        "setups": setups,
+        "benzinga": headlines,
         "catalysts": catalysts,
         "biotechUnusual": bio_unusual,
         "biotechTop": bio_top,
@@ -273,10 +441,14 @@ def main():
     out = ROOT / "scan" / "latest.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(result, indent=1, ensure_ascii=False))
-    print(f"Wrote {out}: {len(catalysts)} catalysts, {len(bio_unusual)} unusual biotech, "
-          f"{len(oversold)} oversold, {len(gainers)} gainers")
+    print(f"Wrote {out}: {len(setups)} setups, {len(headlines)} Benzinga headlines, {len(catalysts)} catalysts, "
+          f"{len(bio_unusual)} unusual biotech, {len(oversold)} oversold, {len(gainers)} gainers")
 
-    send_notification(result)
+    # A notification problem must not stop the results from being saved.
+    try:
+        send_notification(result)
+    except Exception as e:  # noqa: BLE001
+        print("::warning::Notification failed:", e)
 
 
 def send_notification(r):
@@ -289,6 +461,8 @@ def send_notification(r):
         return ", ".join(f"{x['symbol']} {x['changePct']:+.1f}%" for x in rows[:n]) or "none"
 
     lines = []
+    for s in r["setups"][:3]:
+        lines.append(f"⭐ {s['symbol']} · {s['bias']} · " + "; ".join(s["reasons"][1:3]))
     soon = [c for c in r["catalysts"] if c["daysAway"] <= 3]
     if soon:
         lines.append("📅 Next 3 days: " + "; ".join(
@@ -298,18 +472,17 @@ def send_notification(r):
     if later > 0:
         lines.append(f"📅 {later} more catalyst(s) in the next {WINDOW_DAYS} days")
     lines.append("🔥 Unusual biotech: " + short(r["biotechUnusual"]))
-    lines.append("🧬 Biggest biotech moves: " + short(r["biotechTop"]))
     lines.append("📉 RSI oversold: " + (", ".join(f"{x['symbol']} {x['rsi']:.0f}" for x in r["oversold"][:5]) or "none"))
     lines.append("📈 Top gainers (prev. session): " + short(r["gainers"]))
-    fda_news = [n for n in r["news"] if "FDA" in n["tags"]][:2]
-    for n in fda_news:
+    for n in r["benzinga"][:3]:
         lines.append("📰 " + n["headline"][:110])
 
     email = os.environ.get("REPORT_EMAIL", "").strip()
     req = urllib.request.Request(
         "https://ntfy.sh/" + urllib.parse.quote(topic),
         data="\n".join(lines).encode("utf-8"),
-        headers={"Title": "Morning scan " + r["generatedLocal"], "Tags": "chart_with_upwards_trend", **({"Email": email} if email else {})},
+        headers={"Title": "Morning scan " + r["generatedLocal"], "Tags": "chart_with_upwards_trend",
+                 **({"Email": email} if email else {})},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -320,5 +493,7 @@ if __name__ == "__main__":
     try:
         main()
     except urllib.error.HTTPError as e:
-        print("Alpaca/HTTP error:", e.code, e.read().decode()[:300])
+        body = e.read().decode()[:300]
+        hint = " Check the ALPACA_KEY_ID / ALPACA_SECRET secrets." if e.code in (401, 403) else ""
+        print(f"::error::Alpaca/HTTP error {e.code}: {body}{hint}")
         sys.exit(1)
