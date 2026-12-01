@@ -1,308 +1,245 @@
 {
- "generated": "2026-11-20T02:59:22+00:00",
- "generatedLocal": "Thu Nov 19, 6:59 PM PT",
+ "generated": "2026-12-01T15:25:48+00:00",
+ "generatedLocal": "Tue Dec 1, 7:25 AM PT",
  "calendarUpdated": "2026-11-19",
+ "setups": [],
+ "benzinga": [],
  "catalysts": [
   {
-   "date": "2026-11-22",
-   "ticker": "SVRA",
-   "company": "Savara",
-   "drug": "molgramostim",
-   "indication": "Autoimmune pulmonary alveolar proteinosis",
-   "type": "PDUFA",
-   "note": "BLA; date falls on a Sunday",
-   "daysAway": 3,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-22",
-   "ticker": "CAPR",
-   "company": "Capricor",
-   "drug": "deramiocel",
-   "indication": "Duchenne muscular dystrophy",
-   "type": "PDUFA",
-   "note": "BLA; extended from Aug 22 after major amendment",
-   "daysAway": 3,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-25",
-   "ticker": "SNY",
-   "company": "Sanofi",
-   "drug": "venglustat",
-   "indication": "Type 3 Gaucher disease",
-   "type": "PDUFA",
-   "note": "NDA",
-   "daysAway": 6,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-27",
-   "ticker": "BBIO",
-   "company": "BridgeBio",
-   "drug": "BBP-418",
-   "indication": "Limb-girdle muscular dystrophy 2I/R9",
-   "type": "PDUFA",
-   "note": "NDA; Priority Review",
-   "daysAway": 8,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-27",
-   "ticker": "GSK",
-   "company": "GSK",
-   "drug": "neladalkib",
-   "indication": "ALK-positive non-small cell lung cancer",
-   "type": "PDUFA",
-   "note": "NDA",
-   "daysAway": 8,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-28",
-   "ticker": "PYPD",
-   "company": "PolyPid",
-   "drug": "D-PLEX 100",
-   "indication": "Surgical site infection prevention",
-   "type": "PDUFA",
-   "note": "NDA; date falls on a Saturday",
-   "daysAway": 9,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-30",
-   "ticker": "COGT",
-   "company": "Cogent Biosciences",
-   "drug": "bezuclastinib + sunitinib",
-   "indication": "GIST after imatinib",
-   "type": "PDUFA",
-   "note": "NDA",
-   "daysAway": 11,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-30",
-   "ticker": "VRTX",
-   "company": "Vertex",
-   "drug": "povetacicept",
-   "indication": "IgA nephropathy",
-   "type": "PDUFA",
-   "note": "BLA, accelerated approval; Priority Review",
-   "daysAway": 11,
-   "fromNews": false
-  },
-  {
-   "date": "2026-11-30",
-   "ticker": "SMMT",
+   "date": "2026-12-01",
+   "ticker": "PCVX",
    "company": "fiscal.ai",
-   "drug": "Summit Therapeutics to Host Corporate Update and Operational Progress Call on November 30, 2026",
+   "drug": "Vaxcyte to Host Webcast and Conference Call to Present Topline Data from Infant Phase 2 Study of VAX-31",
    "indication": "Date found in news; verify",
    "type": "News",
    "note": null,
-   "daysAway": 11,
+   "daysAway": 0,
    "fromNews": true
-  }
- ],
- "biotechUnusual": [
-  {
-   "symbol": "INSM",
-   "price": 144.46,
-   "changePct": 20.56,
-   "volume": 945066,
-   "relVolume": 4.52,
-   "rsi": 77.4,
-   "tags": [
-    "🔥 Unusual",
-    "Big gainer",
-    "Overbought"
-   ]
   },
   {
-   "symbol": "SVRA",
-   "price": 5.2,
-   "changePct": 9.82,
-   "volume": 608321,
-   "relVolume": 2.53,
-   "rsi": 58.8,
-   "tags": [
-    "📅 PDUFA in 3d",
-    "🔥 Unusual"
-   ]
+   "date": "2026-12-12",
+   "ticker": "VNDA",
+   "company": "Vanda / AnaptysBio (ANAB)",
+   "drug": "imsidolimab (Quimilza)",
+   "indication": "Generalized pustular psoriasis",
+   "type": "PDUFA",
+   "note": "BLA",
+   "daysAway": 11,
+   "fromNews": false
+  },
+  {
+   "date": "2026-12-12",
+   "ticker": "COGT",
+   "company": "ASH 2026 (Dec 12-15)",
+   "drug": "Hematology conference",
+   "indication": "Data presentations from many blood-cancer names",
+   "type": "Conference",
+   "note": "Cogent presenting bezuclastinib posters",
+   "daysAway": 11,
+   "fromNews": false
   }
  ],
+ "biotechUnusual": [],
  "biotechTop": [
   {
-   "symbol": "INSM",
-   "price": 144.46,
-   "changePct": 20.56,
-   "volume": 945066,
-   "relVolume": 4.52,
-   "rsi": 77.4,
+   "symbol": "PCVX",
+   "price": 51.17,
+   "changePct": -21.45,
+   "volume": 131539,
+   "relVolume": 1.7,
+   "rsi": 35.8,
    "tags": [
-    "🔥 Unusual",
-    "Big gainer",
-    "Overbought"
-   ]
-  },
-  {
-   "symbol": "SVRA",
-   "price": 5.2,
-   "changePct": 9.82,
-   "volume": 608321,
-   "relVolume": 2.53,
-   "rsi": 58.8,
-   "tags": [
-    "📅 PDUFA in 3d",
-    "🔥 Unusual"
-   ]
-  },
-  {
-   "symbol": "CAPR",
-   "price": 7.53,
-   "changePct": -6.34,
-   "volume": 277270,
-   "relVolume": 1.63,
-   "rsi": 46.1,
-   "tags": [
-    "📅 PDUFA in 3d"
+    "📅 News today",
+    "Big drop"
    ]
   },
   {
    "symbol": "SANA",
-   "price": 1.74,
-   "changePct": -5.95,
-   "volume": 327158,
-   "relVolume": 1.67,
-   "rsi": 27.6,
-   "tags": [
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "ASND",
-   "price": 255.74,
-   "changePct": -5.39,
-   "volume": 91968,
-   "relVolume": 1.79,
-   "rsi": 51.4,
+   "price": 2.33,
+   "changePct": 7.14,
+   "volume": 43005,
+   "relVolume": 0.2,
+   "rsi": 54.2,
    "tags": []
   },
   {
-   "symbol": "VERA",
-   "price": 26.75,
-   "changePct": 4.57,
-   "volume": 63638,
-   "relVolume": 0.72,
-   "rsi": 40.0,
-   "tags": []
-  },
-  {
-   "symbol": "CORT",
-   "price": 65.0,
-   "changePct": -4.09,
-   "volume": 50890,
+   "symbol": "SMMT",
+   "price": 21.86,
+   "changePct": 7.11,
+   "volume": 318923,
    "relVolume": 0.64,
-   "rsi": 21.3,
+   "rsi": 71.6,
+   "tags": [
+    "Overbought"
+   ]
+  },
+  {
+   "symbol": "CAPR",
+   "price": 1.93,
+   "changePct": -4.69,
+   "volume": 43021,
+   "relVolume": 0.18,
+   "rsi": 27.4,
    "tags": [
     "Oversold"
    ]
   },
   {
-   "symbol": "NBIX",
-   "price": 156.59,
-   "changePct": -3.82,
-   "volume": 59987,
-   "relVolume": 0.67,
-   "rsi": 49.4,
+   "symbol": "AXSM",
+   "price": 143.38,
+   "changePct": -4.15,
+   "volume": 13202,
+   "relVolume": 0.22,
+   "rsi": 47.6,
    "tags": []
   },
   {
-   "symbol": "EXEL",
-   "price": 65.84,
-   "changePct": -3.56,
-   "volume": 173841,
-   "relVolume": 1.13,
-   "rsi": 47.0,
+   "symbol": "UTHR",
+   "price": 532.03,
+   "changePct": -3.99,
+   "volume": 11179,
+   "relVolume": 0.37,
+   "rsi": 37.9,
    "tags": []
   },
   {
    "symbol": "RXRX",
-   "price": 2.72,
-   "changePct": -3.55,
-   "volume": 4171390,
-   "relVolume": 3.32,
-   "rsi": 34.4,
+   "price": 3.17,
+   "changePct": 3.94,
+   "volume": 262144,
+   "relVolume": 0.19,
+   "rsi": 49.3,
+   "tags": []
+  },
+  {
+   "symbol": "ALT",
+   "price": 1.51,
+   "changePct": -3.5,
+   "volume": 20875,
+   "relVolume": 0.09,
+   "rsi": 36.2,
+   "tags": []
+  },
+  {
+   "symbol": "TGTX",
+   "price": 67.08,
+   "changePct": -2.8,
+   "volume": 9155,
+   "relVolume": 0.08,
+   "rsi": 59.1,
+   "tags": []
+  },
+  {
+   "symbol": "CRSP",
+   "price": 44.62,
+   "changePct": 2.78,
+   "volume": 5742,
+   "relVolume": 0.06,
+   "rsi": 47.7,
    "tags": []
   }
  ],
  "gainers": [
   {
-   "symbol": "FVNNU",
-   "price": 70.3,
-   "changePct": 84.27,
+   "symbol": "JEM",
+   "price": 5.62,
+   "changePct": 204.05,
+   "volume": 149993,
+   "relVolume": 272.57,
+   "rsi": 73.5,
+   "tags": [
+    "🔥 Unusual",
+    "Big gainer",
+    "Overbought"
+   ]
+  },
+  {
+   "symbol": "ABTC",
+   "price": 5.8,
+   "changePct": 44.04,
+   "volume": 116573,
+   "relVolume": 2.97,
+   "rsi": 54.7,
+   "tags": [
+    "🔥 Unusual",
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "BEX",
+   "price": 17.15,
+   "changePct": 29.52,
+   "volume": 72381,
+   "relVolume": 1.07,
+   "rsi": 53.1,
+   "tags": [
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "BEG",
+   "price": 23.45,
+   "changePct": 29.44,
+   "volume": 1830,
+   "relVolume": 0.29,
+   "rsi": 53.2,
+   "tags": [
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "AIIO",
+   "price": 11.69,
+   "changePct": 26.46,
+   "volume": 2656,
+   "relVolume": 0.55,
+   "rsi": 78.5,
+   "tags": [
+    "Big gainer",
+    "Overbought"
+   ]
+  },
+  {
+   "symbol": "BEC",
+   "price": 8.39,
+   "changePct": 26.16,
+   "volume": 480,
+   "relVolume": 0.86,
+   "rsi": 54.2,
+   "tags": [
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "NE.WSA",
+   "price": 17.86,
+   "changePct": 26.13,
    "volume": 0,
    "relVolume": null,
-   "rsi": 91.0,
+   "rsi": 93.4,
    "tags": [
     "Overbought"
    ]
   },
   {
-   "symbol": "MACIU",
-   "price": 13.06,
-   "changePct": 43.2,
-   "volume": 100,
-   "relVolume": null,
-   "rsi": 100.0,
-   "tags": [
-    "Big gainer",
-    "Overbought"
-   ]
-  },
-  {
-   "symbol": "IPFXU",
-   "price": 16.14,
-   "changePct": 35.86,
-   "volume": 221,
-   "relVolume": null,
-   "rsi": 99.6,
-   "tags": [
-    "Big gainer",
-    "Overbought"
-   ]
-  },
-  {
-   "symbol": "UVIX",
-   "price": 57.04,
-   "changePct": 24.22,
-   "volume": 29029,
-   "relVolume": 0.73,
-   "rsi": 63.8,
+   "symbol": "CBRS",
+   "price": 124.69,
+   "changePct": 25.24,
+   "volume": 348039,
+   "relVolume": 0.72,
+   "rsi": 58.9,
    "tags": [
     "Big gainer"
    ]
   },
   {
-   "symbol": "PDDL",
-   "price": 12.49,
-   "changePct": 22.21,
-   "volume": 635,
-   "relVolume": 4.67,
-   "rsi": 63.7,
+   "symbol": "FNUC",
+   "price": 7.12,
+   "changePct": 22.76,
+   "volume": 156,
+   "relVolume": 0.09,
+   "rsi": 93.2,
    "tags": [
-    "🔥 Unusual",
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "INSM",
-   "price": 144.46,
-   "changePct": 20.58,
-   "volume": 945066,
-   "relVolume": 4.52,
-   "rsi": 77.4,
-   "tags": [
-    "🔥 Unusual",
     "Big gainer",
     "Overbought"
    ]
@@ -310,338 +247,308 @@
  ],
  "losers": [
   {
-   "symbol": "BKHAU",
-   "price": 11.35,
-   "changePct": -41.71,
-   "volume": 100,
-   "relVolume": null,
-   "rsi": 95.2,
+   "symbol": "CBRZ",
+   "price": 8.83,
+   "changePct": -50,
+   "volume": 11073,
+   "relVolume": 4.55,
+   "rsi": 35.9,
    "tags": [
-    "Big gainer",
+    "🔥 Unusual",
+    "Big drop"
+   ]
+  },
+  {
+   "symbol": "RIBBU",
+   "price": 67.29,
+   "changePct": -48.63,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 99.4,
+   "tags": [
     "Overbought"
    ]
   },
   {
-   "symbol": "SA",
-   "price": 18.06,
-   "changePct": -29.32,
-   "volume": 175848,
-   "relVolume": 4.29,
-   "rsi": 28.5,
+   "symbol": "QSPC",
+   "price": 5.22,
+   "changePct": -21.62,
+   "volume": 697,
+   "relVolume": 0.3,
+   "rsi": 2.5,
    "tags": [
-    "🔥 Unusual",
     "Big drop",
     "Oversold"
    ]
   },
   {
-   "symbol": "SNEX",
-   "price": 39.45,
-   "changePct": -26.71,
-   "volume": 352227,
-   "relVolume": 8.58,
-   "rsi": 19.0,
+   "symbol": "PCVX",
+   "price": 51.28,
+   "changePct": -21.16,
+   "volume": 131539,
+   "relVolume": 1.7,
+   "rsi": 35.8,
    "tags": [
-    "🔥 Unusual",
-    "Big drop",
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "SAIH",
-   "price": 17,
-   "changePct": -25.24,
-   "volume": 946,
-   "relVolume": 8.64,
-   "rsi": 32.2,
-   "tags": [
-    "🔥 Unusual",
     "Big drop"
    ]
   },
   {
-   "symbol": "LQDT",
-   "price": 33.03,
-   "changePct": -24.88,
-   "volume": 95334,
-   "relVolume": 9.44,
-   "rsi": 21.9,
+   "symbol": "IREZ",
+   "price": 21.39,
+   "changePct": -18.11,
+   "volume": 7222,
+   "relVolume": 0.58,
+   "rsi": 45.3,
    "tags": [
-    "🔥 Unusual",
-    "Big drop",
+    "Big drop"
+   ]
+  },
+  {
+   "symbol": "OSCX",
+   "price": 19.61,
+   "changePct": -17.31,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 25.9,
+   "tags": [
     "Oversold"
    ]
   },
   {
-   "symbol": "BKHA",
-   "price": 6.48,
-   "changePct": -24.74,
-   "volume": 238,
-   "relVolume": 0.51,
-   "rsi": 45.8,
+   "symbol": "NBIZ",
+   "price": 42.46,
+   "changePct": -16.68,
+   "volume": 5553,
+   "relVolume": 0.47,
+   "rsi": 47.5,
+   "tags": [
+    "Big drop"
+   ]
+  },
+  {
+   "symbol": "APLZ",
+   "price": 27.58,
+   "changePct": -16.42,
+   "volume": 300,
+   "relVolume": 0.65,
+   "rsi": 42.3,
    "tags": [
     "Big drop"
    ]
   }
  ],
- "oversold": [
+ "oversold": [],
+ "overbought": [
   {
-   "symbol": "NVDA",
-   "price": 145.99,
-   "changePct": -3.23,
-   "volume": 8068954,
-   "relVolume": 0.89,
-   "rsi": 20.0,
+   "symbol": "DIS",
+   "price": 128.75,
+   "changePct": 0.12,
+   "volume": 109328,
+   "relVolume": 0.19,
+   "rsi": 72.5,
    "tags": [
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "CRM",
-   "price": 183.44,
-   "changePct": -3.65,
-   "volume": 458536,
-   "relVolume": 1.29,
-   "rsi": 22.2,
-   "tags": [
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "UNH",
-   "price": 330.36,
-   "changePct": -5.59,
-   "volume": 998197,
-   "relVolume": 3.22,
-   "rsi": 24.2,
-   "tags": [
-    "🔥 Unusual",
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "COIN",
-   "price": 108.88,
-   "changePct": -1.51,
-   "volume": 232169,
-   "relVolume": 0.85,
-   "rsi": 25.4,
-   "tags": [
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "CAT",
-   "price": 537.13,
-   "changePct": -3.91,
-   "volume": 190950,
-   "relVolume": 0.96,
-   "rsi": 27.1,
-   "tags": [
-    "Oversold"
-   ]
-  },
-  {
-   "symbol": "BA",
-   "price": 160.55,
-   "changePct": -1.44,
-   "volume": 387700,
-   "relVolume": 0.84,
-   "rsi": 28.2,
-   "tags": [
-    "Oversold"
+    "Overbought"
    ]
   }
  ],
- "overbought": [],
  "news": [
   {
-   "headline": "Summit Therapeutics to Host Corporate Update and Operational Progress Call on November 30, 2026",
-   "url": "https://www.businesswire.com/newsroom/industry/health/clinical-trials",
+   "headline": "Arrowhead Pharmaceuticals to Present New Cardiometabolic Pipeline Data at WCIRDC 2026",
+   "url": "https://newsfilter.io/articles/arrowhead-pharmaceuticals-to-present-new-data-at-the-upcoming-world-congress-of-639f87685a4f562a98bf28c1e03a4bf9",
    "symbols": [
-    "SMMT"
+    "ARWR"
    ],
    "tags": [],
-   "createdAt": "2026-11-19T23:02:05Z"
+   "createdAt": "2026-12-01T14:32:51Z"
   },
   {
-   "headline": "Gilead Sciences Executive Manny Rodriguez Named a 2027 Visionary",
-   "url": "https://www.noticiasnewswire.com/manny-rodriguez-of-gilead-sciences-to-be-recognized/",
+   "headline": "BofA Securities Adjusts Biogen Price Target to $265 From $257",
+   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-biogen-price-target-to-265-from-257-ce7851dfdf8cff22",
+   "symbols": [
+    "BIIB"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-01T14:32:30Z"
+  },
+  {
+   "headline": "BridgeBio Pharma Director Files Intent to Sell Shares",
+   "url": "https://www.moomoo.com/stock/BBIO-US?chain_id=Name1K9-3FXPhg.1lgta5g&global_content=%7B%22promote_id%22%3A13764%2C%22sub_promote_id%22%3A57%2C%22f%22%3A%22www.moomoo.com%2Fstock%2FRHHBY-US%22%7D",
+   "symbols": [
+    "BBIO"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-01T14:32:22Z"
+  },
+  {
+   "headline": "H.C. Wainwright Maintains Cogent Biosciences With Buy Rating, Raises Target Price to $68",
+   "url": "https://www.moomoo.com/news/post/1006271518/hc-wainwright-maintains-cogent-biosciences-cogtus-with-buy-rating-raises",
+   "symbols": [
+    "COGT"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-01T14:32:03Z"
+  },
+  {
+   "headline": "Gilead Sciences Obtains US FDA Priority Review for Biktarvy Applications in Infants and Children with HIV",
+   "url": "https://www.marketscreener.com/news/gilead-sciences-obtains-us-fda-priority-review-for-biktarvy-applications-in-infants-children-with-h-ce7851dfdf8cff25",
    "symbols": [
     "GILD"
    ],
-   "tags": [],
-   "createdAt": "2026-11-19T21:32:02Z"
-  },
-  {
-   "headline": "Moderna Officer Stephen Hoge Sells $16.9 Million in Common Stock",
-   "url": "https://www.moomoo.com/stock/MRNA-US?chain_id=Name1K9-3FXPhg.1lfuaog&global_content=%7B%22promote_id%22%3A%22%22%2C%22sub_promote_id%22%3A64%2C%22subpromote_id%22%3A%22%22%2C%22f%22%3A%22www.moomoo.com%2Fcommunity%2Fprofile%2Fm-7-r-105564249%22%7D",
-   "symbols": [
-    "MRNA"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T20:02:01Z"
-  },
-  {
-   "headline": "Sanofi Reportedly Considering Acquisition of Insmed",
-   "url": "https://www.marketscreener.com/news/sanofi-said-to-consider-takeover-of-insmed-ce785ed2dd8cf120",
-   "symbols": [
-    "INSM"
-   ],
    "tags": [
-    "M&A"
+    "FDA"
    ],
-   "createdAt": "2026-11-19T19:02:11Z"
+   "createdAt": "2026-12-01T14:32:02Z"
   },
   {
-   "headline": "Biogen and Eisai Present New Analysis of LEQEMBI Treatment and α-Synuclein Co-pathology",
-   "url": "https://investors.biogen.com/news-releases/news-release-details/clarity-ad-csf-substudy-findings-lecanemab-treatment-and",
+   "headline": "Protagonist Therapeutics Announces Positive Phase 2b Results for ICOTYDE in Crohn's Disease",
+   "url": "https://www.newswire.com/news/protagonist-therapeutics-announces-positive-topline-results-from-phase-22911810",
    "symbols": [
-    "BIIB"
+    "PTGX"
    ],
    "tags": [
     "Trial"
    ],
-   "createdAt": "2026-11-19T19:02:09Z"
+   "createdAt": "2026-12-01T14:31:56Z"
   },
   {
-   "headline": "Halozyme Provides Update on German Preliminary Injunction Hearing Regarding Keytruda SC",
-   "url": "https://www.prnewswire.com/news-releases/halozyme-provides-update-on-german-preliminary-injunction-hearing-302945598.html",
+   "headline": "Capricor Therapeutics Announces Conference Call to Provide Deramiocel Program Update",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3412357/0/en/capricor-therapeutics-to-host-conference-call-to-provide-deramiocel-program-update.html",
    "symbols": [
-    "HALO"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T19:01:51Z"
-  },
-  {
-   "headline": "BofA Securities Identifies Viridian Therapeutics' Lumvoa as Competitor to Amgen's Tepezza",
-   "url": "https://www.moomoo.com/news/post/1005207462/viridian-therapeutics-lumvoa-emerging-as-rival-to-amgen-s-tepezza",
-   "symbols": [
-    "AMGN"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T19:01:28Z"
-  },
-  {
-   "headline": "Goldman Sachs Adjusts Regeneron Pharmaceuticals Price Target",
-   "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-regeneron-pharmaceuticals-pt-to-1-115-from-1-110-ce785ed2da88f024",
-   "symbols": [
-    "REGN"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T14:32:39Z"
-  },
-  {
-   "headline": "Sonic Incytes and Madrigal Pharmaceuticals Announce Multi-Year Partnership",
-   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
-   "symbols": [
-    "MDGL"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T14:32:03Z"
-  },
-  {
-   "headline": "Altimmune to Participate in the 9th Annual Evercore Healthcare Conference",
-   "url": "https://www.globenewswire.com/news-release/2026/11/19/3406524/0/en/altimmune-to-participate-in-the-9th-annual-evercore-healthcare-conference.html",
-   "symbols": [
-    "ALT"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T14:03:06Z"
-  },
-  {
-   "headline": "EcoR1 Capital Increases Stake in AnaptysBio",
-   "url": "https://mlq.ai/news/ecor1-buys-17-million-more-anaptysbio-stock-in-three-days-lifting-its-stake-to-28/",
-   "symbols": [
-    "ANAB"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T14:02:30Z"
-  },
-  {
-   "headline": "Roivant Sciences Insider Sold Shares Worth $53,536,738",
-   "url": "https://www.marketscreener.com/news/roivant-sciences-insider-sold-shares-worth-53-536-738-according-to-a-recent-sec-filing-ce785eddd080f220",
-   "symbols": [
-    "ROIV"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T14:01:50Z"
-  },
-  {
-   "headline": "Deutsche Bank Research maintains 'Hold' rating on argenx",
-   "url": "https://www.finanzen.at/analyse/argen-x-hold-1122084",
-   "symbols": [
-    "ARGX"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T13:02:06Z"
-  },
-  {
-   "headline": "Regeneron Highlights New Data for Hematology Programs at ASH",
-   "url": "https://www.globenewswire.com/news/heathcare/pharmaceuticals",
-   "symbols": [
-    "REGN"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T13:02:02Z"
-  },
-  {
-   "headline": "Axsome Therapeutics to Participate in Upcoming Investor Conferences",
-   "url": "https://www.morningstar.com/news/globe-newswire/9880898/axsome-therapeutics-to-participate-in-upcoming-investor-conferences",
-   "symbols": [
-    "AXSM"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T12:32:44Z"
-  },
-  {
-   "headline": "FDA Approves Alnylam-Discovered RNAi Therapeutic Livsayis™ (cemdisiran) for Generalized Myasthenia Gravis",
-   "url": "https://www.businesswire.com/newsroom/industry/health/clinical-trials",
-   "symbols": [
-    "ALNY"
+    "CAPR"
    ],
    "tags": [
     "FDA"
    ],
-   "createdAt": "2026-11-19T12:32:24Z"
+   "createdAt": "2026-12-01T14:03:33Z"
   },
   {
-   "headline": "Jefferies Maintains 'Hold' Rating on argenx SE",
-   "url": "https://www.finanzen.ch/analyse/argen-x-hold-1122084",
+   "headline": "Vaxcyte Announces Positive Topline Safety, Tolerability and Post-Dose 3 IgG Results from VAX-31 Infant Phase 2 Dose-Finding Study",
+   "url": "https://www.globenewswire.com/news-release/2026/12/01/3412718/0/en/vaxcyte-announces-positive-topline-safety-tolerability-and-post-dose-3-igg-results-from-vax-31-infant-phase-2-dose-finding-study.html",
    "symbols": [
-    "ARGX"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T10:03:23Z"
-  },
-  {
-   "headline": "FDA Approves Regeneron's Livsayis for Generalized Myasthenia Gravis",
-   "url": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy",
-   "symbols": [
-    "REGN"
+    "PCVX"
    ],
    "tags": [
-    "FDA"
+    "Trial"
    ],
-   "createdAt": "2026-11-19T03:01:47Z"
+   "createdAt": "2026-12-01T12:32:20Z"
   },
   {
-   "headline": "Amgen Italia Presents Research on Cardiovascular Health and LDL Cholesterol Awareness",
-   "url": "https://www.milanofinanza.it/news/ricerca-amgen-censis-sugli-over-50-e-il-rapporto-del-colesterolo-ldl-con-la-salute-del-cuore-202611181837154488",
-   "symbols": [
-    "AMGN"
-   ],
-   "tags": [],
-   "createdAt": "2026-11-19T01:01:39Z"
-  },
-  {
-   "headline": "Moderna Taiwan mRNA Innovation Awards Recognize Research Excellence",
-   "url": "https://www.globenewswire.com/news-release/2026/11/18/3405917/0/en/nthu-develops-human-protein-based-mrna-delivery-system-for-cancer-immunotherapy.html",
+   "headline": "Jefferies Adjusts Price Target on Moderna to $200 From $215",
+   "url": "https://www.marketscreener.com/news/jefferies-adjusts-price-target-on-moderna-to-200-from-215-ce7851dfdd8cf421",
    "symbols": [
     "MRNA"
    ],
    "tags": [],
-   "createdAt": "2026-11-19T00:02:44Z"
+   "createdAt": "2026-12-01T11:31:57Z"
+  },
+  {
+   "headline": "Vaxcyte to Host Webcast and Conference Call to Present Topline Data from Infant Phase 2 Study of VAX-31",
+   "url": "https://www.globenewswire.com/news/healthcare/biotechnology",
+   "symbols": [
+    "PCVX"
+   ],
+   "tags": [
+    "Trial"
+   ],
+   "createdAt": "2026-11-30T23:01:50Z"
+  },
+  {
+   "headline": "Praxis Precision Medicines to Present Clinical and Preclinical Data from Epilepsy Portfolio at 2026 American Epilepsy Society (AES) Annual Meeting",
+   "url": "https://newsfilter.io/articles/praxis-precision-medicines-to-present-clinical-and-preclinical-data-from-4a2e9c2340ef5b8cb3dbdb7ec3bb4731",
+   "symbols": [
+    "PRAX"
+   ],
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-11-30T23:01:49Z"
+  },
+  {
+   "headline": "Hetero Begins Shipping Generic Lenacapavir to Africa",
+   "url": "https://www.africatradenews.com/news/zambia-hetero-launches-generic-hiv-prevention-drug-also-targeting-uganda-and-zimbabwe",
+   "symbols": [
+    "GILD"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T21:31:54Z"
+  },
+  {
+   "headline": "Gilead Sciences CEO Participates in National AIDS Memorial Gala",
+   "url": "https://www.einpresswire.com/article/959714601/mayor-daniel-lurie-scott-wiener-and-gilead-ceo-daniel-o-day-to-join-national-aids-memorial-for-light-in-the-grove",
+   "symbols": [
+    "GILD"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T21:31:54Z"
+  },
+  {
+   "headline": "Acadia Pharmaceuticals Appoints Anna Windle, PhD, as EVP, Chief Science Officer and Head of R&D",
+   "url": "https://www.businesswire.com/newsroom/industry/health/pharmaceutical",
+   "symbols": [
+    "ACAD"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T19:02:07Z"
+  },
+  {
+   "headline": "Legend Biotech Announces First Patient Dosed in Investigator-Initiated Trial of LB2505",
+   "url": "https://www.morningstar.com/news/globe-newswire/9886140/legend-biotech-announces-first-patient-dosed-in-investigator-initiated-trial-of-lb2505-an-investigational-bcma-targeted-in-vivo-car-t-therapy",
+   "symbols": [
+    "LEGN"
+   ],
+   "tags": [
+    "Trial"
+   ],
+   "createdAt": "2026-11-30T14:32:27Z"
+  },
+  {
+   "headline": "Oppenheimer Downgrades Capricor Therapeutics to Perform",
+   "url": "https://www.marketscreener.com/news/oppenheimer-downgrades-capricor-therapeutics-to-perform-from-outperform-removes-54-pt-ce7851dedf8cfe2c",
+   "symbols": [
+    "CAPR"
+   ],
+   "tags": [
+    "Downgrade"
+   ],
+   "createdAt": "2026-11-30T14:04:38Z"
+  },
+  {
+   "headline": "BioNTech Announces Leadership Transition and Appointment of New R&D and Medical Chief",
+   "url": "https://www.globenewswire.com/news-release/2026/11/30/3411775/0/en/biontech-announces-hesham-a-abdullah-m-d-to-join-as-chief-research-development-officer-and-chief-medical-officer.html",
+   "symbols": [
+    "BNTX"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T13:02:05Z"
+  },
+  {
+   "headline": "Gilead Sciences Hong Kong Supports Breast Cancer Awareness Exhibition",
+   "url": "https://www.media-outreach.com/news/hong-kong/2026/11/30/505171/%E5%85%A8%E7%90%83%E8%8F%AF%E2%BC%88%E4%B9%B3%E7%99%8C%E7%B5%84%E7%B9%94%E8%81%AF%E7%9B%9F20%E9%80%B1%E5%B9%B4%E5%91%88%E7%8D%BB%EF%BC%9A-%E3%80%8C%E5%9B%A0%E7%82%BA%E6%82%A8%EF%BC%8C%E6%88%91/",
+   "symbols": [
+    "GILD"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T13:01:35Z"
+  },
+  {
+   "headline": "Jefferies Downgrades Insmed to Hold",
+   "url": "https://www.marketscreener.com/news/jefferies-downgrades-insmed-to-hold-from-buy-price-target-is-175-ce7851dedc81f32c",
+   "symbols": [
+    "INSM"
+   ],
+   "tags": [
+    "Downgrade"
+   ],
+   "createdAt": "2026-11-30T12:33:15Z"
+  },
+  {
+   "headline": "Metis TechBio Enters Drug Discovery Collaboration With Biogen",
+   "url": "https://www.marketscreener.com/news/metis-techbio-enters-drug-discovery-collaboration-with-biogen-ce7851dedc8cff24",
+   "symbols": [
+    "BIIB"
+   ],
+   "tags": [],
+   "createdAt": "2026-11-30T12:33:00Z"
   }
  ]
 }
