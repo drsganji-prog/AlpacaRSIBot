@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T15:25:48+00:00",
- "generatedLocal": "Tue Dec 1, 7:25 AM PT",
+ "generated": "2026-12-01T15:30:02+00:00",
+ "generatedLocal": "Tue Dec 1, 7:30 AM PT",
  "calendarUpdated": "2026-11-19",
  "setups": [],
  "benzinga": [],
@@ -43,11 +43,11 @@
  "biotechTop": [
   {
    "symbol": "PCVX",
-   "price": 51.17,
-   "changePct": -21.45,
-   "volume": 131539,
-   "relVolume": 1.7,
-   "rsi": 35.8,
+   "price": 51.55,
+   "changePct": -20.86,
+   "volume": 144093,
+   "relVolume": 1.87,
+   "rsi": 36.1,
    "tags": [
     "📅 News today",
     "Big drop"
@@ -55,29 +55,38 @@
   },
   {
    "symbol": "SANA",
-   "price": 2.33,
-   "changePct": 7.14,
-   "volume": 43005,
-   "relVolume": 0.2,
-   "rsi": 54.2,
+   "price": 2.37,
+   "changePct": 8.99,
+   "volume": 52383,
+   "relVolume": 0.24,
+   "rsi": 55.3,
    "tags": []
   },
   {
    "symbol": "SMMT",
-   "price": 21.86,
-   "changePct": 7.11,
-   "volume": 318923,
-   "relVolume": 0.64,
-   "rsi": 71.6,
+   "price": 22.18,
+   "changePct": 8.7,
+   "volume": 339551,
+   "relVolume": 0.68,
+   "rsi": 72.0,
    "tags": [
     "Overbought"
    ]
   },
   {
+   "symbol": "RXRX",
+   "price": 3.21,
+   "changePct": 5.25,
+   "volume": 271619,
+   "relVolume": 0.2,
+   "rsi": 50.1,
+   "tags": []
+  },
+  {
    "symbol": "CAPR",
    "price": 1.93,
-   "changePct": -4.69,
-   "volume": 43021,
+   "changePct": -4.94,
+   "volume": 44436,
    "relVolume": 0.18,
    "rsi": 27.4,
    "tags": [
@@ -85,68 +94,59 @@
    ]
   },
   {
-   "symbol": "AXSM",
-   "price": 143.38,
-   "changePct": -4.15,
-   "volume": 13202,
-   "relVolume": 0.22,
-   "rsi": 47.6,
-   "tags": []
-  },
-  {
    "symbol": "UTHR",
-   "price": 532.03,
-   "changePct": -3.99,
-   "volume": 11179,
+   "price": 533.76,
+   "changePct": -3.68,
+   "volume": 11230,
    "relVolume": 0.37,
-   "rsi": 37.9,
+   "rsi": 38.3,
    "tags": []
   },
   {
-   "symbol": "RXRX",
-   "price": 3.17,
-   "changePct": 3.94,
-   "volume": 262144,
-   "relVolume": 0.19,
-   "rsi": 49.3,
+   "symbol": "AXSM",
+   "price": 144.37,
+   "changePct": -3.48,
+   "volume": 13660,
+   "relVolume": 0.22,
+   "rsi": 48.4,
    "tags": []
   },
   {
    "symbol": "ALT",
-   "price": 1.51,
-   "changePct": -3.5,
-   "volume": 20875,
-   "relVolume": 0.09,
-   "rsi": 36.2,
-   "tags": []
-  },
-  {
-   "symbol": "TGTX",
-   "price": 67.08,
-   "changePct": -2.8,
-   "volume": 9155,
-   "relVolume": 0.08,
-   "rsi": 59.1,
+   "price": 1.52,
+   "changePct": -3.18,
+   "volume": 26219,
+   "relVolume": 0.11,
+   "rsi": 36.4,
    "tags": []
   },
   {
    "symbol": "CRSP",
    "price": 44.62,
    "changePct": 2.78,
-   "volume": 5742,
+   "volume": 5816,
    "relVolume": 0.06,
    "rsi": 47.7,
+   "tags": []
+  },
+  {
+   "symbol": "NTLA",
+   "price": 10.77,
+   "changePct": 2.77,
+   "volume": 47130,
+   "relVolume": 0.12,
+   "rsi": 49.1,
    "tags": []
   }
  ],
  "gainers": [
   {
    "symbol": "JEM",
-   "price": 5.62,
-   "changePct": 204.05,
-   "volume": 149993,
-   "relVolume": 272.57,
-   "rsi": 73.5,
+   "price": 5.38,
+   "changePct": 190.81,
+   "volume": 153045,
+   "relVolume": 278.11,
+   "rsi": 72.3,
    "tags": [
     "🔥 Unusual",
     "Big gainer",
@@ -156,30 +156,19 @@
   {
    "symbol": "ABTC",
    "price": 5.8,
-   "changePct": 44.04,
-   "volume": 116573,
-   "relVolume": 2.97,
-   "rsi": 54.7,
+   "changePct": 43.92,
+   "volume": 118279,
+   "relVolume": 3.01,
+   "rsi": 54.8,
    "tags": [
     "🔥 Unusual",
     "Big gainer"
    ]
   },
   {
-   "symbol": "BEX",
-   "price": 17.15,
-   "changePct": 29.52,
-   "volume": 72381,
-   "relVolume": 1.07,
-   "rsi": 53.1,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
    "symbol": "BEG",
-   "price": 23.45,
-   "changePct": 29.44,
+   "price": 23.66,
+   "changePct": 30.63,
    "volume": 1830,
    "relVolume": 0.29,
    "rsi": 53.2,
@@ -188,12 +177,34 @@
    ]
   },
   {
-   "symbol": "AIIO",
-   "price": 11.69,
-   "changePct": 26.46,
-   "volume": 2656,
-   "relVolume": 0.55,
-   "rsi": 78.5,
+   "symbol": "BEX",
+   "price": 17.28,
+   "changePct": 30.51,
+   "volume": 76427,
+   "relVolume": 1.12,
+   "rsi": 52.8,
+   "tags": [
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "DRUG",
+   "price": 30.72,
+   "changePct": 28.7,
+   "volume": 9637,
+   "relVolume": 0.71,
+   "rsi": 52.3,
+   "tags": [
+    "Big gainer"
+   ]
+  },
+  {
+   "symbol": "FNUC",
+   "price": 7.45,
+   "changePct": 28.45,
+   "volume": 156,
+   "relVolume": 0.09,
+   "rsi": 93.2,
    "tags": [
     "Big gainer",
     "Overbought"
@@ -202,7 +213,7 @@
   {
    "symbol": "BEC",
    "price": 8.39,
-   "changePct": 26.16,
+   "changePct": 26.24,
    "volume": 480,
    "relVolume": 0.86,
    "rsi": 54.2,
@@ -222,37 +233,37 @@
    ]
   },
   {
-   "symbol": "CBRS",
-   "price": 124.69,
-   "changePct": 25.24,
-   "volume": 348039,
-   "relVolume": 0.72,
-   "rsi": 58.9,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "FNUC",
-   "price": 7.12,
-   "changePct": 22.76,
-   "volume": 156,
-   "relVolume": 0.09,
-   "rsi": 93.2,
+   "symbol": "AIIO",
+   "price": 11.63,
+   "changePct": 25.91,
+   "volume": 2756,
+   "relVolume": 0.57,
+   "rsi": 78.4,
    "tags": [
     "Big gainer",
     "Overbought"
+   ]
+  },
+  {
+   "symbol": "CBRS",
+   "price": 124.56,
+   "changePct": 25.11,
+   "volume": 364398,
+   "relVolume": 0.75,
+   "rsi": 58.9,
+   "tags": [
+    "Big gainer"
    ]
   }
  ],
  "losers": [
   {
    "symbol": "CBRZ",
-   "price": 8.83,
-   "changePct": -50,
-   "volume": 11073,
-   "relVolume": 4.55,
-   "rsi": 35.9,
+   "price": 8.71,
+   "changePct": -50.65,
+   "volume": 11863,
+   "relVolume": 4.87,
+   "rsi": 35.7,
    "tags": [
     "🔥 Unusual",
     "Big drop"
@@ -270,35 +281,45 @@
    ]
   },
   {
-   "symbol": "QSPC",
-   "price": 5.22,
-   "changePct": -21.62,
-   "volume": 697,
-   "relVolume": 0.3,
-   "rsi": 2.5,
-   "tags": [
-    "Big drop",
-    "Oversold"
-   ]
-  },
-  {
    "symbol": "PCVX",
-   "price": 51.28,
-   "changePct": -21.16,
-   "volume": 131539,
-   "relVolume": 1.7,
-   "rsi": 35.8,
+   "price": 51.55,
+   "changePct": -20.75,
+   "volume": 144093,
+   "relVolume": 1.87,
+   "rsi": 36.1,
    "tags": [
     "Big drop"
    ]
   },
   {
    "symbol": "IREZ",
-   "price": 21.39,
-   "changePct": -18.11,
-   "volume": 7222,
-   "relVolume": 0.58,
-   "rsi": 45.3,
+   "price": 21.17,
+   "changePct": -18.95,
+   "volume": 7538,
+   "relVolume": 0.6,
+   "rsi": 44.9,
+   "tags": [
+    "Big drop"
+   ]
+  },
+  {
+   "symbol": "NBIZ",
+   "price": 41.82,
+   "changePct": -17.94,
+   "volume": 5646,
+   "relVolume": 0.48,
+   "rsi": 47.5,
+   "tags": [
+    "Big drop"
+   ]
+  },
+  {
+   "symbol": "APLZ",
+   "price": 27.1,
+   "changePct": -17.88,
+   "volume": 400,
+   "relVolume": 0.87,
+   "rsi": 42.1,
    "tags": [
     "Big drop"
    ]
@@ -315,23 +336,12 @@
    ]
   },
   {
-   "symbol": "NBIZ",
-   "price": 42.46,
-   "changePct": -16.68,
-   "volume": 5553,
-   "relVolume": 0.47,
-   "rsi": 47.5,
-   "tags": [
-    "Big drop"
-   ]
-  },
-  {
-   "symbol": "APLZ",
-   "price": 27.58,
-   "changePct": -16.42,
-   "volume": 300,
-   "relVolume": 0.65,
-   "rsi": 42.3,
+   "symbol": "MSTZ",
+   "price": 6.13,
+   "changePct": -17.05,
+   "volume": 345277,
+   "relVolume": 0.15,
+   "rsi": 56.3,
    "tags": [
     "Big drop"
    ]
@@ -341,11 +351,11 @@
  "overbought": [
   {
    "symbol": "DIS",
-   "price": 128.75,
-   "changePct": 0.12,
-   "volume": 109328,
-   "relVolume": 0.19,
-   "rsi": 72.5,
+   "price": 129.05,
+   "changePct": 0.36,
+   "volume": 118333,
+   "relVolume": 0.21,
+   "rsi": 72.8,
    "tags": [
     "Overbought"
    ]
