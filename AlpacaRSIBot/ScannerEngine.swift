@@ -108,6 +108,7 @@ struct BenzingaItem: Decodable {
     let symbols: [String]
     let tags: [String]?
     let createdAt: String
+    let source: String?
     let bot: [BotSnapshot]?
 }
 
@@ -273,7 +274,7 @@ final class ScannerEngine: ObservableObject {
     @Published var catalystError: String?
     @Published var morning: MorningScan?
     @Published var morningError: String?
-    @Published var liveHeadlines: [CatalystNews] = []     // Benzinga, fetched live from Alpaca
+    @Published var liveHeadlines: [CatalystNews] = []     // market headlines, fetched live from Alpaca's news API
     @Published var liveHeadlinesError: String?
     @Published var isScanning = false
     @Published var error: String?
@@ -500,7 +501,8 @@ final class ScannerEngine: ObservableObject {
         }
     }
 
-    /// Benzinga headlines since the previous afternoon (since Friday on Mondays), straight from Alpaca.
+    /// Headlines since the previous afternoon (since Friday on Mondays), straight from Alpaca's
+    /// news API. Its provider is now fiscal.ai; Benzinga's own feed comes in through the 6:15 scan.
     func loadLiveHeadlines() async {
         do {
             let client = try BotEngine.shared.makeClient()
@@ -509,7 +511,6 @@ final class ScannerEngine: ObservableObject {
             let items = try await client.news(symbols: nil, start: Date().addingTimeInterval(-hours * 3600), limit: 50)
             var seen = Set<String>()
             liveHeadlines = items
-                .filter { ($0.source ?? "").lowercased() == "benzinga" }
                 .filter { !CatalystClassifier.isFiller($0.headline) }
                 .filter { seen.insert($0.headline.lowercased()).inserted }
                 .map { CatalystNews(item: $0, tags: CatalystClassifier.tags(for: $0.headline + " " + ($0.summary ?? ""))) }
