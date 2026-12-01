@@ -4,7 +4,7 @@ struct ScannerView: View {
     @EnvironmentObject var scanner: ScannerEngine
     @EnvironmentObject var store: SettingsStore
 
-    @State private var mode = 0                         // 0 = Market, 1 = Biotech
+    @State private var mode = 0                         // 0 = Market, 1 = Biotech, 2 = Morning
     @State private var source: ScannerEngine.MarketSource = .gainers
     @State private var sort: ScannerEngine.BiotechSort = .change
     @State private var showFilters = false
@@ -23,7 +23,7 @@ struct ScannerView: View {
 
                     if mode == 2 {
                         Text(scanner.morning.map { "6:15 AM scan · \($0.generatedLocal ?? $0.generated)" }
-                             ?? "Runs automatically every day at 6:15 AM PT on GitHub.")
+                             ?? "Runs automatically every weekday at 6:15 AM PT on GitHub.")
                             .font(.caption).foregroundStyle(.secondary)
                     } else if mode == 0 {
                         Picker("Scan", selection: $source) {
@@ -39,17 +39,18 @@ struct ScannerView: View {
                         Task { await scan() }
                     } label: {
                         HStack {
-                            Label(mode == 2 ? "Reload morning scan" : "Scan now", systemImage: mode == 2 ? "arrow.clockwise" : "scope")
+                            Label(mode == 2 ? "Reload morning scan + Benzinga" : "Scan now",
+                                  systemImage: mode == 2 ? "arrow.clockwise" : "scope")
                             if scanner.isScanning { Spacer(); ProgressView() }
                         }
                     }
                     .disabled(scanner.isScanning)
 
-                    if let last = scanner.lastScan {
+                    if let last = scanner.lastScan, mode != 2 {
                         Text("Last scan \(last.formatted(date: .omitted, time: .shortened)) · daily bars, IEX feed")
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                    if let error = scanner.error {
+                    if let error = scanner.error, mode != 2 {
                         Text(error).font(.footnote).foregroundStyle(.red)
                     }
                 }
@@ -120,6 +121,19 @@ struct ScannerView: View {
     @ViewBuilder
     private var morningSections: some View {
         if let m = scanner.morning {
+            if m.isStale {
+                Section {
+                    Label {
+                        Text("Stale scan: this is from \(m.generatedLocal ?? m.generated). The 6:15 AM run on GitHub hasn't saved a newer one. Check Actions → Daily morning scan. Live Benzinga headlines below are current.")
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(.red)
+                }
+            }
+            setupsSection(m)
+            benzingaSection(m)
             Section("📅 Catalysts, next 14 days (\(m.catalysts.count))") {
                 if m.catalysts.isEmpty { Text("None").foregroundStyle(.secondary) }
                 ForEach(m.catalysts) { CatalystRow(event: $0) }
@@ -130,14 +144,76 @@ struct ScannerView: View {
             morningRows("📈 Top gainers (previous session)", m.gainers)
             morningRows("🔻 Top losers (previous session)", m.losers)
             morningRows("RSI overbought", m.overbought)
-            Section("📰 Catalyst news") {
+            Section("🧪 Biotech catalyst news") {
                 ForEach(m.catalystNews) { NewsRow(news: $0) }
             }
         } else {
             Section {
                 Text(scanner.morningError ?? "Loading…").foregroundStyle(.secondary)
             }
+            benzingaSection(nil)
         }
+    }
+
+    private func setupsSection(_ m: MorningScan) -> some View {
+        Section {
+            if let setups = m.setups {
+                if setups.isEmpty {
+                    Text("No ticker had Benzinga news lining up with a bot signal.").foregroundStyle(.secondary)
+                }
+                ForEach(setups) { setup in
+                    SetupRow(setup: setup)
+                        .swipeActions(edge: .trailing) {
+                            Button { addToBot(setup.symbol) } label: { Label("Add to bot", systemImage: "plus.circle") }
+                                .tint(.green)
+                        }
+                }
+            } else {
+                Text("Appears after the next 6:15 AM scan.").foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("⭐ Top setups: Benzinga + bot")
+        } footer: {
+            Text("Tickers where a Benzinga headline lines up with an RSI extreme, a big move or a catalyst. Signals only, not advice. Prices are from the last close.")
+        }
+    }
+
+    /// Live headlines when the Alpaca keys work; otherwise the ones saved by the 6:15 AM scan.
+    private func benzingaSection(_ m: MorningScan?) -> some View {
+        let live = scanner.liveHeadlines
+        let saved = m?.benzinga ?? []
+        return Section {
+            if !live.isEmpty {
+                ForEach(live.prefix(30)) { item in
+                    NewsRow(news: item, bot: botLookup(m))
+                }
+            } else if !saved.isEmpty {
+                ForEach(Array(saved.prefix(30).enumerated()), id: \.offset) { _, item in
+                    BenzingaRow(item: item)
+                }
+            } else {
+                Text(scanner.liveHeadlinesError.map { "Couldn't load headlines: \($0)" } ?? "No headlines yet.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text(live.isEmpty ? "📰 Benzinga headlines (from 6:15 scan)" : "📰 Benzinga headlines (live)")
+        } footer: {
+            Text("Benzinga newswire via Alpaca. Evergreen filler like “if you invested $100” is hidden. Tap a headline to open it.")
+        }
+    }
+
+    /// The bot's RSI / move for each ticker the scan knows about, to show under live headlines.
+    private func botLookup(_ m: MorningScan?) -> [String: BotSnapshot] {
+        guard let m else { return [:] }
+        var out: [String: BotSnapshot] = [:]
+        for n in m.benzinga ?? [] {
+            for b in n.bot ?? [] where out[b.symbol] == nil { out[b.symbol] = b }
+        }
+        let rows: [MorningRow] = m.oversold + m.overbought + m.gainers + m.losers + m.biotechTop + m.biotechUnusual
+        for r in rows where out[r.symbol] == nil {
+            out[r.symbol] = BotSnapshot(symbol: r.symbol, price: r.price, changePct: r.changePct, rsi: r.rsi, tags: r.tags)
+        }
+        return out
     }
 
     private func morningRows(_ title: String, _ rows: [MorningRow]) -> some View {
@@ -205,12 +281,12 @@ struct TagChip: View {
 
     private var color: Color {
         if text.hasPrefix("📅") { return .purple }
-        if text.hasPrefix("🔥") || text == "Big gainer" { return .orange }
+        if text.hasPrefix("🔥") || text == "Big gainer" || text == "Momentum" { return .orange }
         if text == "Big drop" { return .red }
-        if text == "Oversold" || text == "FDA" { return .green }
-        if text == "Overbought" || text == "Offering" { return .red }
-        if text == "Trial" { return .blue }
-        if text == "M&A" { return .teal }
+        if text == "Oversold" || text == "FDA" || text == "Long watch" || text == "Upgrade" { return .green }
+        if text == "Overbought" || text == "Offering" || text == "Fade watch" || text == "Downgrade" { return .red }
+        if text == "Trial" || text == "Catalyst" { return .blue }
+        if text == "M&A" || text.hasPrefix("Deal") { return .teal }
         return .gray
     }
 
@@ -256,6 +332,88 @@ struct ScanRowView: View {
     }
 }
 
+struct SetupRow: View {
+    let setup: MorningSetup
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(setup.symbol).font(.title3.bold())
+                TagChip(text: setup.bias)
+                Spacer()
+                if let price = setup.price { Text(money(price)) }
+                if let chg = setup.changePct {
+                    Text("\(chg >= 0 ? "+" : "")\(fmt(chg, 1))%")
+                        .monospacedDigit()
+                        .foregroundStyle(chg >= 0 ? .green : .red)
+                }
+            }
+            if let line = detailLine {
+                Text(line).font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(setup.reasons, id: \.self) { reason in
+                Text("• " + reason).font(.caption)
+            }
+            ForEach(setup.headlines, id: \.self) { headline in
+                Text("📰 " + headline)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var detailLine: String? {
+        var parts: [String] = []
+        if let rsi = setup.rsi { parts.append("RSI \(fmt(rsi, 0))") }
+        if let stop = setup.stopPrice { parts.append("5% stop \(money(stop))") }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+}
+
+struct BenzingaRow: View {
+    let item: BenzingaItem
+
+    var body: some View {
+        if let link = item.url, let url = URL(string: link) {
+            Link(destination: url) { content }
+                .foregroundStyle(.primary)
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(item.headline).font(.subheadline).multilineTextAlignment(.leading)
+            HStack(spacing: 4) {
+                ForEach(item.tags ?? [], id: \.self) { TagChip(text: $0) }
+                Text(item.symbols.prefix(4).joined(separator: ", "))
+                    .font(.caption.bold())
+                Spacer()
+                if let date = parseISODate(item.createdAt) {
+                    Text(date, style: .relative).font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            if let bot = item.bot, !bot.isEmpty {
+                Text(bot.map(botLine).joined(separator: " · "))
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+/// "NVDA RSI 28 −3.2%": the bot's view of a ticker, for headline rows.
+func botLine(_ b: BotSnapshot) -> String {
+    var s = "🤖 " + b.symbol
+    if let rsi = b.rsi { s += " RSI \(fmt(rsi, 0))" }
+    if let chg = b.changePct { s += " \(chg >= 0 ? "+" : "")\(fmt(chg, 1))%" }
+    return s
+}
+
 struct CatalystRow: View {
     let event: CatalystEvent
 
@@ -293,6 +451,7 @@ struct CatalystRow: View {
 
 struct NewsRow: View {
     let news: CatalystNews
+    var bot: [String: BotSnapshot] = [:]
 
     var body: some View {
         if let link = news.item.url, let url = URL(string: link) {
@@ -301,6 +460,11 @@ struct NewsRow: View {
         } else {
             content
         }
+    }
+
+    private var botText: String? {
+        let lines = news.item.symbols.prefix(3).compactMap { bot[$0] }.map(botLine)
+        return lines.isEmpty ? nil : lines.joined(separator: " · ")
     }
 
     private var content: some View {
@@ -314,6 +478,9 @@ struct NewsRow: View {
                 if let date = news.item.date {
                     Text(date, style: .relative).font(.caption2).foregroundStyle(.secondary)
                 }
+            }
+            if let botText {
+                Text(botText).font(.caption2).foregroundStyle(.secondary)
             }
         }
         .padding(.vertical, 2)
