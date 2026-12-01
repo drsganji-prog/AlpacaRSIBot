@@ -92,10 +92,45 @@ struct MorningNews: Decodable {
     let createdAt: String
 }
 
+/// The bot's view of one ticker (price, last-session move, RSI) attached to a headline.
+struct BotSnapshot: Decodable {
+    let symbol: String
+    let price: Double?
+    let changePct: Double?
+    let rsi: Double?
+    let tags: [String]?
+}
+
+/// A Benzinga headline from the morning scan, cross-checked against the bot's data.
+struct BenzingaItem: Decodable {
+    let headline: String
+    let url: String?
+    let symbols: [String]
+    let tags: [String]?
+    let createdAt: String
+    let bot: [BotSnapshot]?
+}
+
+/// A ticker where Benzinga news lines up with a bot signal (RSI extreme, big move, catalyst).
+struct MorningSetup: Decodable, Identifiable {
+    var id: String { symbol }
+    let symbol: String
+    let bias: String
+    let score: Int?
+    let price: Double?
+    let changePct: Double?
+    let rsi: Double?
+    let reasons: [String]
+    let headlines: [String]
+    let stopPrice: Double?
+}
+
 struct MorningScan: Decodable {
     let generated: String
     let generatedLocal: String?
     let calendarUpdated: String?
+    let setups: [MorningSetup]?        // optional so older scan files still load
+    let benzinga: [BenzingaItem]?
     let catalysts: [CatalystEvent]
     let biotechUnusual: [MorningRow]
     let biotechTop: [MorningRow]
@@ -104,6 +139,22 @@ struct MorningScan: Decodable {
     let oversold: [MorningRow]
     let overbought: [MorningRow]
     let news: [MorningNews]
+
+    var generatedDate: Date? { parseISODate(generated) }
+
+    /// Hours since the scan ran on GitHub.
+    var ageHours: Double? {
+        generatedDate.map { Date().timeIntervalSince($0) / 3600 }
+    }
+
+    /// True when the newest scan is older than this morning's run should be
+    /// (more than a day old, or more than three days over a weekend).
+    var isStale: Bool {
+        guard let age = ageHours else { return false }
+        let weekday = Calendar.current.component(.weekday, from: Date())   // 1 = Sunday, 2 = Monday
+        let limit: Double = (weekday == 1 || weekday == 2 || weekday == 7) ? 76 : 26
+        return age > limit
+    }
 
     var catalystNews: [CatalystNews] {
         news.enumerated().map { index, n in
@@ -136,6 +187,14 @@ enum CatalystClassifier {
         return rules.compactMap { name, words in
             words.contains(where: { lower.contains($0) }) ? name : nil
         }
+    }
+
+    /// Benzinga evergreen pieces ("If you invested $100…") that carry no trading information.
+    static func isFiller(_ headline: String) -> Bool {
+        let lower = headline.lowercased()
+        let phrases = ["if you invested", "if you had invested", "would be worth", "would have this much",
+                       "how to earn $", "here's how much", "heres how much", "stacks up against"]
+        return phrases.contains { lower.contains($0) }
     }
 
     private static let months: [String: Int] = [
@@ -214,6 +273,8 @@ final class ScannerEngine: ObservableObject {
     @Published var catalystError: String?
     @Published var morning: MorningScan?
     @Published var morningError: String?
+    @Published var liveHeadlines: [CatalystNews] = []     // Benzinga, fetched live from Alpaca
+    @Published var liveHeadlinesError: String?
     @Published var isScanning = false
     @Published var error: String?
     @Published var lastScan: Date?
@@ -417,20 +478,44 @@ final class ScannerEngine: ObservableObject {
     }
 
     func loadMorning() async {
-        guard let url = URL(string: settings.morningURL) else { return }
-        var request = URLRequest(url: url)
-        request.cachePolicy = .reloadIgnoringLocalCacheData
-        request.timeoutInterval = 15
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-                morningError = "No morning scan yet. It appears after the first 6:15 AM run (or a manual run in GitHub Actions)."
-                return
+        // Live Benzinga headlines load with the GitHub scan, so news is current
+        // even when the scan file is old.
+        await loadLiveHeadlines()
+
+        if let url = URL(string: settings.morningURL) {
+            var request = URLRequest(url: url)
+            request.cachePolicy = .reloadIgnoringLocalCacheData
+            request.timeoutInterval = 15
+            do {
+                let (data, response) = try await URLSession.shared.data(for: request)
+                if (response as? HTTPURLResponse)?.statusCode == 200 {
+                    morning = try JSONDecoder().decode(MorningScan.self, from: data)
+                    morningError = nil
+                } else {
+                    morningError = "No morning scan yet. It appears after the first 6:15 AM run (or a manual run in GitHub Actions)."
+                }
+            } catch {
+                morningError = "Couldn't read the morning scan: \(error.localizedDescription)"
             }
-            morning = try JSONDecoder().decode(MorningScan.self, from: data)
-            morningError = nil
+        }
+    }
+
+    /// Benzinga headlines since the previous afternoon (since Friday on Mondays), straight from Alpaca.
+    func loadLiveHeadlines() async {
+        do {
+            let client = try BotEngine.shared.makeClient()
+            let weekday = Calendar.current.component(.weekday, from: Date())   // 2 = Monday
+            let hours: Double = weekday == 2 ? 68 : (weekday == 1 || weekday == 7 ? 44 : 20)
+            let items = try await client.news(symbols: nil, start: Date().addingTimeInterval(-hours * 3600), limit: 50)
+            var seen = Set<String>()
+            liveHeadlines = items
+                .filter { ($0.source ?? "").lowercased() == "benzinga" }
+                .filter { !CatalystClassifier.isFiller($0.headline) }
+                .filter { seen.insert($0.headline.lowercased()).inserted }
+                .map { CatalystNews(item: $0, tags: CatalystClassifier.tags(for: $0.headline + " " + ($0.summary ?? ""))) }
+            liveHeadlinesError = nil
         } catch {
-            morningError = "Couldn't read the morning scan: \(error.localizedDescription)"
+            liveHeadlinesError = error.localizedDescription
         }
     }
 
