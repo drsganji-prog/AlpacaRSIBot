@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel   # Intel Mac: Apple Silicon runners were at capacity
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
