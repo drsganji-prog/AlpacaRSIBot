@@ -12,11 +12,11 @@ struct DashboardView: View {
                     HStack {
                         Text("Market").font(.subheadline)
                         Spacer()
-                        if let clock = engine.clock {
-                            Label(clock.isOpen ? "Open" : "Closed",
-                                  systemImage: clock.isOpen ? "sun.max.fill" : "moon.fill")
+                        if engine.clock != nil {
+                            Label(engine.session.title, systemImage: engine.session.systemImage)
                                 .font(.subheadline)
-                                .foregroundStyle(clock.isOpen ? .green : .secondary)
+                                .foregroundStyle(engine.session == .regular ? Color.green
+                                                 : engine.session.isExtended ? Color.orange : Color.secondary)
                         }
                     }
                 }
@@ -53,7 +53,11 @@ struct DashboardView: View {
                         LabeledContent("\(mode.title) auto-trade",
                                        value: store.settings.autoTrade(mode) ? "On" : "Off (signals only)")
                     }
-                    LabeledContent("Checks", value: "Every \(store.settings.intervalMinutes) min while open")
+                    LabeledContent("Checks", value: "Every \(store.settings.intervalMinutes) min while the app is open")
+                    ForEach(engine.activeModes) { mode in
+                        LabeledContent("\(mode.title) extended hours",
+                                       value: store.settings.extendedHours(mode) ? "On (limit orders)" : "Off")
+                    }
                     if let last = engine.lastRun {
                         LabeledContent("Last scan") {
                             Text(last, style: .relative) + Text(" ago")
