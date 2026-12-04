@@ -105,6 +105,26 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Toggle("Paper: trade extended hours", isOn: $store.settings.extendedHoursPaper)
+                    if store.settings.liveEnabled {
+                        Toggle("Live: trade extended hours", isOn: $store.settings.extendedHoursLive)
+                            .tint(.red)
+                    }
+                    Stepper("Size outside 9:30–4: \(Int(store.settings.extSizePct))%",
+                            value: $store.settings.extSizePct, in: 10...100, step: 10)
+                    Stepper("Skip if spread > \(fmt(store.settings.extMaxSpreadPct, 1))%",
+                            value: $store.settings.extMaxSpreadPct, in: 0.1...5, step: 0.1)
+                    Stepper("Limit price buffer: \(fmt(store.settings.extLimitBufferPct, 1))%",
+                            value: $store.settings.extLimitBufferPct, in: 0...2, step: 0.1)
+                    Stepper("Cancel unfilled after \(store.settings.extOrderTTLMinutes) min",
+                            value: $store.settings.extOrderTTLMinutes, in: 5...120, step: 5)
+                } header: {
+                    Text("Extended & overnight hours")
+                } footer: {
+                    Text("Alpaca trades US stocks almost around the clock, Sunday 8 PM to Friday 8 PM ET: overnight 8 PM–4 AM (exchanges join from Dec 6, 2026), pre-market 4–9:30 AM, after-hours 4–8 PM. Outside 9:30–4 the bot uses limit orders at the ask (buy) or bid (sell) plus the buffer, only for overnight-eligible stocks at night, and cancels its own unfilled orders. Prices are thinner and jumpier then; RSI still uses the bar feed, so overnight it mostly acts on the stop-loss.")
+                }
+
+                Section {
                     Stepper("Check every \(store.settings.intervalMinutes) min",
                             value: $store.settings.intervalMinutes, in: 1...60)
                     Toggle("Keep screen on while running", isOn: $store.settings.keepScreenOn)
