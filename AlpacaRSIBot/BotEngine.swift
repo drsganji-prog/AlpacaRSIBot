@@ -12,10 +12,16 @@ struct AccountState {
 
 /// Runs the RSI mean-reversion strategy on the paper account and, when enabled, the live account.
 /// RSI is computed once per symbol; each account then decides with its own positions and limits:
-///  • No position + RSI ≤ oversold  → market BUY (that account's dollars per trade, whole shares)
-///  • Position + RSI ≥ overbought   → market SELL the whole position
-///  • Position down ≥ stopLossPct   → market SELL the whole position
+///  • No position + RSI ≤ oversold  → BUY (that account's dollars per trade, whole shares)
+///  • Position + RSI ≥ overbought   → SELL the whole position
+///  • Position down ≥ stopLossPct   → SELL the whole position
 /// Orders are placed only for accounts whose auto-trade is on (live is off by default).
+///
+/// Sessions: regular hours (9:30–4 ET) use market orders. Pre-market, after-hours and overnight
+/// (8 PM–4 AM ET, Sun–Thu nights) use extended-hours limit orders priced off the live quote, when that
+/// account's extended-hours setting is on. Overnight also requires the stock to be overnight_tradable
+/// and not halted. Size is cut to extSizePct, wide spreads are skipped, and the bot cancels its own
+/// unfilled extended-hours orders after extOrderTTLMinutes.
 @MainActor
 final class BotEngine: ObservableObject {
     static let shared = BotEngine()
@@ -26,12 +32,17 @@ final class BotEngine: ObservableObject {
     @Published var signals: [Signal] = []
     @Published var log: [LogEntry] = []
     @Published var clock: Clock?
+    @Published var session: MarketSession = .closed
     @Published var isRunning = false
     @Published var isBusy = false
     @Published var lastRun: Date?
     @Published var lastError: String?
 
     private var loopTask: Task<Void, Never>?
+    private var calendarDays: [CalendarDay] = []
+    private var calendarFetchedFor: String?            // ET date the calendar was fetched on
+    private var assetCache: [String: AssetInfo] = [:]
+    private var assetCacheDate: String?                 // overnight eligibility changes daily around 7:45 PM ET
     private let store = SettingsStore.shared
     private var settings: BotSettings { store.settings }
 
@@ -92,6 +103,7 @@ final class BotEngine: ObservableObject {
             return
         }
         clock = try? await data.clock()
+        session = await currentSession(data: data, clock: clock)
         for m in AccountMode.allCases {
             guard activeModes.contains(m), let api = client(for: m) else {
                 update(m) { $0 = AccountState() }
@@ -110,14 +122,53 @@ final class BotEngine: ObservableObject {
         lastError = nil
     }
 
+    // MARK: Session
+
+    /// Current trading session from Alpaca's clock plus its trading calendar (fetched once per ET day).
+    /// If the calendar can't be fetched, falls back to the clock alone: regular hours or closed.
+    private func currentSession(data: AlpacaClient, clock: Clock?) async -> MarketSession {
+        let today = MarketSession.etDateString(Date())
+        if calendarFetchedFor != today {
+            let end = MarketSession.etDateString(Date().addingTimeInterval(8 * 86_400))
+            if let days = try? await data.calendar(start: today, end: end) {
+                calendarDays = days
+                calendarFetchedFor = today
+            }
+        }
+        guard calendarFetchedFor != nil else { return clock?.isOpen == true ? .regular : .closed }
+        return MarketSession.current(clock: clock, calendar: calendarDays)
+    }
+
+    /// Live bid/ask for an extended-hours order, or a note on why the symbol can't trade now.
+    private func extendedQuote(_ data: AlpacaClient, symbol: String, session: MarketSession) async -> (Quote?, String?) {
+        if session == .overnight {
+            let today = MarketSession.etDateString(Date())
+            if assetCacheDate != today { assetCache = [:]; assetCacheDate = today }
+            if assetCache[symbol] == nil { assetCache[symbol] = try? await data.asset(symbol: symbol) }
+            guard let asset = assetCache[symbol] else { return (nil, "Couldn't check overnight eligibility") }
+            if !asset.tradable || asset.overnightTradable != true { return (nil, "Not tradable overnight") }
+            if asset.overnightHalted == true { return (nil, "Halted overnight") }
+        }
+        // Free plan: "overnight" (indicative) at night; Algo Trader Plus: "boats". Day sessions: IEX.
+        let feeds = session == .overnight ? ["overnight", "boats"] : ["iex"]
+        for feed in feeds {
+            guard let q = try? await data.latestQuote(symbol: symbol, feed: feed) else { continue }
+            guard q.bp > 0, q.ap > 0, q.ap >= q.bp else { return (nil, "No two-sided quote") }
+            if let t = q.date, Date().timeIntervalSince(t) > 10 * 60 { return (nil, "Quote is stale") }
+            return (q, nil)
+        }
+        return (nil, "No live quote")
+    }
+
     // MARK: Strategy cycle
 
     private struct Context {
         let client: AlpacaClient
         var positions: [Position]
-        let pending: Set<String>
+        var pending: Set<String>
         var openCount: Int
         let blocked: Bool
+        var buyingPower: Double
     }
 
     func runCycle(allowTrading: Bool) async {
@@ -130,6 +181,9 @@ final class BotEngine: ObservableObject {
             let data = try makeClient()
             let clk = try await data.clock()
             clock = clk
+            let sess = await currentSession(data: data, clock: clk)
+            if sess != session { addLog("Session: \(sess.title)", .info) }
+            session = sess
 
             // Each watched account: its positions and pending orders.
             var ctx: [AccountMode: Context] = [:]
@@ -144,8 +198,12 @@ final class BotEngine: ObservableObject {
                     async let o = api.orders(status: "open", limit: 100)
                     let (acct, pos, open) = try await (a, p, o)
                     update(m) { $0.account = acct; $0.positions = pos; $0.error = nil }
+                    await cancelStaleOrders(m, api: api, open: open, ttlMinutes: s.extOrderTTLMinutes)
+                    // A just-cancelled order may have filled a moment earlier, so its symbol stays
+                    // "pending" for this cycle; the next cycle sees the true position.
                     ctx[m] = Context(client: api, positions: pos, pending: Set(open.map(\.symbol)),
-                                     openCount: pos.count, blocked: acct.tradingBlocked ?? false)
+                                     openCount: pos.count, blocked: acct.tradingBlocked ?? false,
+                                     buyingPower: sess.isExtended ? acct.regtBuyingPowerValue : acct.buyingPowerValue)
                 } catch {
                     update(m) { $0.error = error.localizedDescription }
                 }
@@ -165,19 +223,29 @@ final class BotEngine: ObservableObject {
                     continue
                 }
                 let closes = bars.map(\.c)
-                guard let price = closes.last, let rsi = RSI.compute(closes: closes, period: s.rsiPeriod) else {
+                guard let lastClose = closes.last, let rsi = RSI.compute(closes: closes, period: s.rsiPeriod) else {
                     newSignals.append(Signal(symbol: symbol, price: closes.last, rsi: nil,
                                              info: "Not enough price data (\(closes.count) bars)"))
                     continue
                 }
 
+                // Outside regular hours the last bar can be hours old: use the live quote's midpoint
+                // for P/L and the stop-loss, and its bid/ask for the limit price.
+                var quote: Quote?
+                var quoteNote: String?
+                if sess.isExtended {
+                    (quote, quoteNote) = await extendedQuote(data, symbol: symbol, session: sess)
+                }
+                let price = quote?.mid ?? lastClose
+
                 var signal = Signal(symbol: symbol, price: price, rsi: rsi)
                 for m in activeModes {
                     guard var c = ctx[m] else { continue }
-                    var d = decide(m, symbol: symbol, price: price, rsi: rsi, ctx: c, s: s)
+                    var d = decide(m, symbol: symbol, price: price, rsi: rsi, ctx: c,
+                                   dollars: s.dollars(m, session: sess), s: s)
                     if d.action != .hold {
-                        d.note = await execute(m, d, symbol: symbol, price: price, ctx: &c,
-                                               allowTrading: allowTrading, marketOpen: clk.isOpen, s: s)
+                        d.note = await execute(m, d, symbol: symbol, price: price, quote: quote, quoteNote: quoteNote,
+                                               session: sess, ctx: &c, allowTrading: allowTrading, s: s)
                         ctx[m] = c
                     }
                     signal.decisions.append(d)
@@ -202,8 +270,24 @@ final class BotEngine: ObservableObject {
         }
     }
 
+    /// Cancels this app's own extended-hours limit orders that have sat unfilled too long, so an
+    /// overnight order at an old price doesn't linger into the next session. Orders you placed
+    /// yourself (no bot client order ID) are never touched.
+    private func cancelStaleOrders(_ m: AccountMode, api: AlpacaClient, open: [Order], ttlMinutes: Int) async {
+        let ttl = TimeInterval(max(1, ttlMinutes) * 60)
+        for o in open where o.isFromBot && o.type == "limit" && o.extendedHours == true {
+            guard let d = o.submittedDate, Date().timeIntervalSince(d) > ttl else { continue }
+            do {
+                try await api.cancelOrder(id: o.id)
+                addLog("[\(m.title.uppercased())] Cancelled unfilled \(o.side) limit \(o.symbol) after \(max(1, ttlMinutes)) min", .info)
+            } catch {
+                addLog("[\(m.title.uppercased())] Couldn't cancel stale \(o.symbol) order: \(error.localizedDescription)", .error)
+            }
+        }
+    }
+
     private func decide(_ m: AccountMode, symbol: String, price: Double, rsi: Double,
-                        ctx: Context, s: BotSettings) -> Signal.Decision {
+                        ctx: Context, dollars: Double, s: BotSettings) -> Signal.Decision {
         if let position = ctx.positions.first(where: { $0.symbol == symbol }) {
             let entry = position.avgEntryValue
             let plPct = entry > 0 ? (price - entry) / entry * 100 : 0
@@ -222,36 +306,70 @@ final class BotEngine: ObservableObject {
         if ctx.openCount >= s.maxPositions(m) {
             return .init(account: m, action: .hold, reason: "Oversold, but max \(s.maxPositions(m)) positions reached")
         }
-        if Int(s.dollars(m) / price) < 1 {
-            return .init(account: m, action: .hold, reason: "Oversold, but \(money(s.dollars(m))) buys less than 1 share")
+        if Int(dollars / price) < 1 {
+            return .init(account: m, action: .hold, reason: "Oversold, but \(money(dollars)) buys less than 1 share")
         }
         return .init(account: m, action: .buy, reason: "RSI \(fmt(rsi)) ≤ \(fmt(s.oversold, 0)): oversold, buy the dip")
     }
 
     /// Places the order when allowed; returns the note to show under the decision.
     private func execute(_ m: AccountMode, _ d: Signal.Decision, symbol: String, price: Double,
-                         ctx: inout Context, allowTrading: Bool, marketOpen: Bool, s: BotSettings) async -> String {
+                         quote: Quote?, quoteNote: String?, session: MarketSession,
+                         ctx: inout Context, allowTrading: Bool, s: BotSettings) async -> String {
         if ctx.pending.contains(symbol) { return "Skipped: an order is already pending" }
         if !allowTrading { return "Scan only, no order placed" }
         if !s.autoTrade(m) { return "\(m.title) auto-trade is off, no order placed" }
-        if !marketOpen { return "Market closed, no order placed" }
         if ctx.blocked { return "Account is blocked from trading" }
 
-        let side = d.action == .buy ? "buy" : "sell"
-        let qty = d.action == .buy
-            ? String(Int(s.dollars(m) / price))
-            : (ctx.positions.first { $0.symbol == symbol }?.qty ?? "0")
+        let isBuy = d.action == .buy
+        let side = isBuy ? "buy" : "sell"
+        let held = ctx.positions.first { $0.symbol == symbol }?.qty ?? "0"
+        let dollars = s.dollars(m, session: session)
+
+        let order: Order
+        var priceText = "~\(money(price))"
         do {
-            let order = try await ctx.client.submitMarketOrder(symbol: symbol, qty: qty, side: side)
-            ctx.openCount += d.action == .buy ? 1 : -1
-            let msg = "[\(m.title.uppercased())] \(side.uppercased()) \(qty) \(symbol) @ ~\(money(price)). \(d.reason)"
-            addLog(msg, .trade)
-            Notifier.send("[\(m.title)] \(side.uppercased()) \(symbol)", msg)
-            return "Order submitted (\(order.status))"
+            switch session {
+            case .closed:
+                return "Market closed, no order placed"
+
+            case .regular:
+                let qty = isBuy ? String(Int(dollars / price)) : held
+                order = try await ctx.client.submitMarketOrder(symbol: symbol, qty: qty, side: side)
+
+            case .preMarket, .afterHours, .overnight:
+                guard s.extendedHours(m) else {
+                    return "\(session.title): extended hours off for \(m.title.lowercased()), no order placed"
+                }
+                if let quoteNote { return "\(session.title): \(quoteNote), no order placed" }
+                guard let q = quote else { return "\(session.title): no live quote, no order placed" }
+                if q.spreadPct > s.extMaxSpreadPct {
+                    return "\(session.title): spread \(fmt(q.spreadPct, 2))% is over the \(fmt(s.extMaxSpreadPct, 1))% max, no order placed"
+                }
+                let buffer = max(0, s.extLimitBufferPct) / 100
+                let limit = isBuy ? q.ap * (1 + buffer) : q.bp * (1 - buffer)
+                let qty = isBuy ? String(Int(dollars / limit)) : held
+                if isBuy {
+                    guard let n = Int(qty), n >= 1 else { return "\(money(dollars)) buys less than 1 share, no order placed" }
+                    if Double(n) * limit > ctx.buyingPower {
+                        return "Not enough buying power for \(session.title.lowercased()) (\(money(ctx.buyingPower))), no order placed"
+                    }
+                }
+                priceText = "limit \(money(limit))"
+                order = try await ctx.client.submitExtendedLimitOrder(symbol: symbol, qty: qty, side: side, limitPrice: limit)
+            }
         } catch {
             addLog("[\(m.title.uppercased())] \(symbol) \(side) failed: \(error.localizedDescription)", .error)
             return "Order failed: \(error.localizedDescription)"
         }
+
+        ctx.openCount += isBuy ? 1 : -1
+        ctx.pending.insert(symbol)
+        let qtyText = order.qty ?? (isBuy ? "" : held)
+        let msg = "[\(m.title.uppercased())] \(side.uppercased()) \(qtyText) \(symbol) \(priceText) (\(session.title)). \(d.reason)"
+        addLog(msg, .trade)
+        Notifier.send("[\(m.title)] \(side.uppercased()) \(symbol)", msg)
+        return "Order submitted (\(order.status))"
     }
 
     // MARK: Background
