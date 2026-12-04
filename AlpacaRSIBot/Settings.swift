@@ -32,13 +32,30 @@ struct BotSettings: Codable, Equatable {
     var liveDollarsPerTrade = 100.0
     var liveMaxOpenPositions = 1
 
+    // Extended hours: pre-market, after-hours and overnight (Alpaca trades US stocks 8 PM–4 AM ET too;
+    // from Dec 6, 2026 the exchanges join, for 23-hour exchange trading). Orders outside 9:30–4 are
+    // limit orders priced off the live quote.
+    var extendedHoursPaper = true  // paper trades all sessions by default
+    var extendedHoursLive = false  // live: opt in on purpose
+    var extSizePct = 50.0          // % of dollars per trade used outside regular hours (thinner markets)
+    var extMaxSpreadPct = 1.0      // skip when the bid/ask spread is wider than this
+    var extLimitBufferPct = 0.2    // buy limit = ask + this %, sell limit = bid − this %
+    var extOrderTTLMinutes = 15    // cancel the bot's unfilled extended-hours orders after this long
+
     enum CodingKeys: String, CodingKey {
         case symbols, timeframe, rsiPeriod, oversold, overbought, stopLossPct, intervalMinutes, keepScreenOn
         case dollarsPerTrade, maxOpenPositions, autoTrade
         case liveEnabled, liveAutoTrade, liveDollarsPerTrade, liveMaxOpenPositions
+        case extendedHoursPaper, extendedHoursLive, extSizePct, extMaxSpreadPct, extLimitBufferPct, extOrderTTLMinutes
     }
 
     func autoTrade(_ m: AccountMode) -> Bool { m.isPaper ? autoTrade : (liveEnabled && liveAutoTrade) }
+    func extendedHours(_ m: AccountMode) -> Bool { m.isPaper ? extendedHoursPaper : extendedHoursLive }
+
+    /// Dollars per trade in this session: reduced outside regular hours.
+    func dollars(_ m: AccountMode, session: MarketSession) -> Double {
+        session.isExtended ? dollars(m) * max(0, min(extSizePct, 100)) / 100 : dollars(m)
+    }
     func dollars(_ m: AccountMode) -> Double { m.isPaper ? dollarsPerTrade : liveDollarsPerTrade }
     func maxPositions(_ m: AccountMode) -> Int { m.isPaper ? maxOpenPositions : liveMaxOpenPositions }
 
@@ -84,6 +101,12 @@ extension BotSettings {
         liveAutoTrade = try c.decodeIfPresent(Bool.self, forKey: .liveAutoTrade) ?? liveAutoTrade
         liveDollarsPerTrade = try c.decodeIfPresent(Double.self, forKey: .liveDollarsPerTrade) ?? liveDollarsPerTrade
         liveMaxOpenPositions = try c.decodeIfPresent(Int.self, forKey: .liveMaxOpenPositions) ?? liveMaxOpenPositions
+        extendedHoursPaper = try c.decodeIfPresent(Bool.self, forKey: .extendedHoursPaper) ?? extendedHoursPaper
+        extendedHoursLive = try c.decodeIfPresent(Bool.self, forKey: .extendedHoursLive) ?? extendedHoursLive
+        extSizePct = try c.decodeIfPresent(Double.self, forKey: .extSizePct) ?? extSizePct
+        extMaxSpreadPct = try c.decodeIfPresent(Double.self, forKey: .extMaxSpreadPct) ?? extMaxSpreadPct
+        extLimitBufferPct = try c.decodeIfPresent(Double.self, forKey: .extLimitBufferPct) ?? extLimitBufferPct
+        extOrderTTLMinutes = try c.decodeIfPresent(Int.self, forKey: .extOrderTTLMinutes) ?? extOrderTTLMinutes
         // Version 1 had a single Paper/Live switch. If it was on Live, keep showing the live account,
         // but auto-trade stays with paper: live trading has to be switched on again on purpose.
         let legacy = try decoder.container(keyedBy: LegacyKeys.self)
