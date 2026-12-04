@@ -34,6 +34,10 @@ struct AlpacaClient {
 
     private var tradingBase: String { paper ? Self.paperBase : Self.liveBase }
 
+    /// Prefix of the client order ID on every order the app places, so it can find (and cancel) its own
+    /// stale extended-hours limit orders without touching orders you placed yourself.
+    static let botOrderPrefix = "rsibot-"
+
     private static let decoder: JSONDecoder = {
         let d = JSONDecoder()
         d.keyDecodingStrategy = .convertFromSnakeCase
@@ -70,9 +74,48 @@ struct AlpacaClient {
 
     func submitMarketOrder(symbol: String, qty: String, side: String) async throws -> Order {
         let body = try Self.encoder.encode(OrderRequest(
-            symbol: symbol, qty: qty, side: side, type: "market", timeInForce: "day"
+            symbol: symbol, qty: qty, side: side, type: "market", timeInForce: "day",
+            clientOrderId: Self.newClientOrderID()
         ))
         return try await send(url(tradingBase, "/v2/orders"), method: "POST", body: body)
+    }
+
+    /// Limit order eligible for pre-market, after-hours and overnight (8 PM–4 AM ET) trading.
+    /// Alpaca accepts only limit orders with TIF day or gtc outside regular hours. A day order placed
+    /// overnight stays live through that trade date and is cancelled at 8 PM ET if unfilled.
+    func submitExtendedLimitOrder(symbol: String, qty: String, side: String, limitPrice: Double) async throws -> Order {
+        let body = try Self.encoder.encode(OrderRequest(
+            symbol: symbol, qty: qty, side: side, type: "limit", timeInForce: "day",
+            limitPrice: Self.priceString(limitPrice), extendedHours: true,
+            clientOrderId: Self.newClientOrderID()
+        ))
+        return try await send(url(tradingBase, "/v2/orders"), method: "POST", body: body)
+    }
+
+    func cancelOrder(id: String) async throws {
+        _ = try await sendRaw(url(tradingBase, "/v2/orders/\(id)"), method: "DELETE")
+    }
+
+    /// Trading days (holidays left out) between two ET dates, inclusive.
+    func calendar(start: String, end: String) async throws -> [CalendarDay] {
+        try await send(url(tradingBase, "/v2/calendar", [
+            URLQueryItem(name: "start", value: start),
+            URLQueryItem(name: "end", value: end),
+        ]))
+    }
+
+    /// Includes overnight_tradable / overnight_halted.
+    func asset(symbol: String) async throws -> AssetInfo {
+        try await send(url(tradingBase, "/v2/assets/\(symbol)"))
+    }
+
+    private static func newClientOrderID() -> String {
+        botOrderPrefix + UUID().uuidString.prefix(18).lowercased()
+    }
+
+    /// Alpaca wants 2 decimals at $1 and up, 4 below.
+    static func priceString(_ price: Double) -> String {
+        price >= 1 ? String(format: "%.2f", price) : String(format: "%.4f", price)
     }
 
     // MARK: Market data
@@ -89,6 +132,15 @@ struct AlpacaClient {
             URLQueryItem(name: "sort", value: "desc"),
         ]))
         return Array((resp.bars ?? []).reversed())
+    }
+
+    /// Latest bid/ask. Feeds: "iex" (free, day sessions), "overnight" (free plan, 8 PM–4 AM ET,
+    /// real-time indicative), "boats" (Algo Trader Plus overnight feed).
+    func latestQuote(symbol: String, feed: String) async throws -> Quote {
+        let resp: LatestQuoteResponse = try await send(url(Self.dataBase, "/v2/stocks/\(symbol)/quotes/latest", [
+            URLQueryItem(name: "feed", value: feed),
+        ]))
+        return resp.quote
     }
 
     /// Daily (or other) bars for many symbols in one request, following pagination.
@@ -156,6 +208,15 @@ struct AlpacaClient {
     }
 
     private func send<T: Decodable>(_ url: URL, method: String = "GET", body: Data? = nil) async throws -> T {
+        let data = try await sendRaw(url, method: method, body: body)
+        do {
+            return try Self.decoder.decode(T.self, from: data)
+        } catch {
+            throw AlpacaError.decoding(String(describing: error))
+        }
+    }
+
+    private func sendRaw(_ url: URL, method: String = "GET", body: Data? = nil) async throws -> Data {
         var request = URLRequest(url: url)
         request.httpMethod = method
         request.timeoutInterval = 20
@@ -173,10 +234,6 @@ struct AlpacaClient {
                 ?? String(data: data, encoding: .utf8) ?? ""
             throw AlpacaError.http(code, message)
         }
-        do {
-            return try Self.decoder.decode(T.self, from: data)
-        } catch {
-            throw AlpacaError.decoding(String(describing: error))
-        }
+        return data
     }
 }
