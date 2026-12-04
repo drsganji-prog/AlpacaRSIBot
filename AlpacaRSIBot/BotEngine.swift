@@ -43,6 +43,8 @@ final class BotEngine: ObservableObject {
     private var calendarFetchedFor: String?            // ET date the calendar was fetched on
     private var assetCache: [String: AssetInfo] = [:]
     private var assetCacheDate: String?                 // overnight eligibility changes daily around 7:45 PM ET
+    private var lastOrderAt: [String: Date] = [:]       // "paper|META|buy" → when the bot last ordered it
+    private var warnedLegacyPaper = false
     private let store = SettingsStore.shared
     private var settings: BotSettings { store.settings }
 
@@ -169,6 +171,49 @@ final class BotEngine: ObservableObject {
         var openCount: Int
         let blocked: Bool
         var buyingPower: Double
+        var cooldown: [String: String] = [:]   // "META|buy" → why the bot won't re-order yet
+    }
+
+    /// How long the bot waits before placing the same order (symbol and side) again after one that
+    /// didn't fill. Without this, an extended-hours order that is cancelled or never fills would be
+    /// replaced every cycle.
+    private func retryWindow(_ s: BotSettings) -> TimeInterval {
+        TimeInterval(max(30, s.extOrderTTLMinutes * 2) * 60)
+    }
+
+    /// Symbol+side pairs the bot ordered recently that haven't filled, from Alpaca's order history
+    /// (all statuses) plus the app's own memory, which covers orders the history doesn't show yet.
+    private func recentOrderBlocks(_ m: AccountMode, recent: [Order], s: BotSettings) -> [String: String] {
+        let window = retryWindow(s)
+        let now = Date()
+        var blocks: [String: String] = [:]
+        let time = Date.FormatStyle(date: .omitted, time: .shortened)
+        for o in recent where o.isFromBot && o.status != "filled" {
+            guard let d = o.submittedDate, now.timeIntervalSince(d) < window else { continue }
+            let key = "\(o.symbol)|\(o.side)"
+            if blocks[key] == nil {
+                let retry = d.addingTimeInterval(window).formatted(time)
+                blocks[key] = "Last \(o.side) order (\(d.formatted(time))) is \(o.status.replacingOccurrences(of: "_", with: " ")), not filled; retrying after \(retry)"
+            }
+            // Accepted but never live overnight: older paper accounts ignore the overnight session.
+            if m.isPaper, !warnedLegacyPaper, o.status == "accepted", o.extendedHours == true,
+               session == .overnight, now.timeIntervalSince(d) > 10 * 60 {
+                warnedLegacyPaper = true
+                addLog("Paper overnight orders stay \"accepted\" and never fill. Paper accounts made before 2021 ignore the overnight session; a new paper account fixes it.", .error)
+            }
+        }
+        for (k, d) in lastOrderAt where k.hasPrefix(m.rawValue + "|") && now.timeIntervalSince(d) < window {
+            let key = String(k.dropFirst(m.rawValue.count + 1))
+            let filled = recent.contains { (o: Order) -> Bool in
+                guard o.isFromBot, o.status == "filled", "\(o.symbol)|\(o.side)" == key,
+                      let submitted = o.submittedDate else { return false }
+                return submitted >= d.addingTimeInterval(-5)
+            }
+            if blocks[key] == nil && !filled {
+                blocks[key] = "Ordered at \(d.formatted(time)); waiting for it to fill before ordering again"
+            }
+        }
+        return blocks
     }
 
     func runCycle(allowTrading: Bool) async {
@@ -196,14 +241,16 @@ final class BotEngine: ObservableObject {
                     async let a = api.account()
                     async let p = api.positions()
                     async let o = api.orders(status: "open", limit: 100)
-                    let (acct, pos, open) = try await (a, p, o)
+                    async let r = api.orders(status: "all", limit: 100)
+                    let (acct, pos, open, recent) = try await (a, p, o, r)
                     update(m) { $0.account = acct; $0.positions = pos; $0.error = nil }
                     await cancelStaleOrders(m, api: api, open: open, ttlMinutes: s.extOrderTTLMinutes)
                     // A just-cancelled order may have filled a moment earlier, so its symbol stays
                     // "pending" for this cycle; the next cycle sees the true position.
                     ctx[m] = Context(client: api, positions: pos, pending: Set(open.map(\.symbol)),
                                      openCount: pos.count, blocked: acct.tradingBlocked ?? false,
-                                     buyingPower: sess.isExtended ? acct.regtBuyingPowerValue : acct.buyingPowerValue)
+                                     buyingPower: sess.isExtended ? acct.regtBuyingPowerValue : acct.buyingPowerValue,
+                                     cooldown: recentOrderBlocks(m, recent: recent, s: s))
                 } catch {
                     update(m) { $0.error = error.localizedDescription }
                 }
@@ -317,6 +364,7 @@ final class BotEngine: ObservableObject {
                          quote: Quote?, quoteNote: String?, session: MarketSession,
                          ctx: inout Context, allowTrading: Bool, s: BotSettings) async -> String {
         if ctx.pending.contains(symbol) { return "Skipped: an order is already pending" }
+        if let why = ctx.cooldown["\(symbol)|\(d.action == .buy ? "buy" : "sell")"] { return why }
         if !allowTrading { return "Scan only, no order placed" }
         if !s.autoTrade(m) { return "\(m.title) auto-trade is off, no order placed" }
         if ctx.blocked { return "Account is blocked from trading" }
@@ -365,6 +413,7 @@ final class BotEngine: ObservableObject {
 
         ctx.openCount += isBuy ? 1 : -1
         ctx.pending.insert(symbol)
+        lastOrderAt["\(m.rawValue)|\(symbol)|\(side)"] = Date()
         let qtyText = order.qty ?? (isBuy ? "" : held)
         let msg = "[\(m.title.uppercased())] \(side.uppercased()) \(qtyText) \(symbol) \(priceText) (\(session.title)). \(d.reason)"
         addLog(msg, .trade)
