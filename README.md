@@ -6,7 +6,14 @@ A SwiftUI app that trades US stocks on Alpaca using an **RSI mean-reversion** st
 Every N minutes (default 5) for each symbol (default SPY, AAPL, MSFT):
 - **Buy** when RSI(14) on 15-minute bars drops to **30 or lower** and you don't hold the stock. It buys as many whole shares as fit in *Dollars per trade* (default $100).
 - **Sell the whole position** when RSI rises to **70 or higher**, or when the price is **5% below** your entry (stop-loss).
-- Never holds more than *Max open positions* (default 3) at once. Skips a symbol that already has a pending order. Only trades while the market is open.
+- Never holds more than *Max open positions* (default 3) at once. Skips a symbol that already has a pending order.
+
+**Trading hours (23/5).** Alpaca trades US stocks from Sunday 8 PM to Friday 8 PM ET: overnight 8 PM–4 AM (the Nasdaq, NYSE Arca, Cboe EDGX, MEMX and 24X exchanges join at 9 PM from Dec 6, 2026), pre-market 4–9:30 AM, regular 9:30 AM–4 PM, after-hours 4–8 PM. The bot reads Alpaca's clock and trading calendar, so holidays and half days are handled and the overnight session before a holiday is skipped.
+
+- Regular hours: market orders, as before.
+- Pre-market, after-hours and overnight: limit orders with `extended_hours=true`, TIF day, priced at the ask (buy) or bid (sell) plus a small buffer. Overnight, only stocks Alpaca marks `overnight_tradable` and not halted. The bot skips wide spreads, cuts size (default 50%), checks non-day-trading buying power, and cancels its own unfilled extended-hours orders after 15 minutes.
+- Extended hours are ON for paper and OFF for live by default (Settings → Extended & overnight hours).
+- Overnight prices come from Alpaca's `overnight` feed (free plan) or `boats` (Algo Trader Plus). RSI still comes from IEX bars, which don't update overnight.
 
 **Auto-trade is OFF by default.** The bot shows signals only until you turn it on in Settings.
 
@@ -57,7 +64,7 @@ With a free Apple ID, the app expires after 7 days. Re-run it from Xcode to rene
 ## Important limitations
 - **iOS pauses apps in the background.** The bot runs its schedule only while the app is open on screen. "Keep screen on" helps, e.g. with the phone on a charger. iOS may wake the app occasionally in the background, but timing isn't guaranteed. For true 24/7 trading, run the bot on a server and use the phone as a dashboard.
 - It uses Alpaca's free **IEX** data feed. That feed covers only part of all trades, so prices and RSI can differ slightly from other charts.
-- **Market orders, whole shares, stocks only.** It doesn't support crypto, options, short selling, or extended hours.
+- **Whole shares, stocks only.** It doesn't support crypto, options or short selling. Extended-hours and overnight markets are thinner, with wider spreads and sharper moves.
 - RSI mean reversion can lose money in strong trends, when "oversold" keeps falling. Run it on paper for several weeks before going live. Going live needs separate live keys, and the app asks you to confirm the switch.
 
 ## Files
