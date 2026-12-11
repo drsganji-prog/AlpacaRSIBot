@@ -1,715 +1,339 @@
 {
- "generated": "2026-12-10T15:00:08+00:00",
- "generatedLocal": "Thu Dec 10, 7:00 AM PT",
+ "generated": "2026-12-11T14:55:49+00:00",
+ "generatedLocal": "Fri Dec 11, 6:55 AM PT",
  "calendarUpdated": "2026-11-19",
  "setups": [
   {
-   "symbol": "LOVE",
+   "symbol": "GME",
    "bias": "Long watch",
-   "score": 7,
-   "price": 6.25,
-   "changePct": -46.67,
-   "rsi": 14.2,
+   "score": 8,
+   "price": 22.29,
+   "changePct": -11.65,
+   "rsi": 28.4,
    "reasons": [
-    "1 Benzinga headline(s)",
-    "Bot: RSI 14 oversold (buy zone ≤30)",
-    "Moved -46.7% last session on 2.2x volume"
+    "2 Benzinga headline(s)",
+    "Bot: RSI 28 oversold (buy zone ≤30)",
+    "Moved -11.7% last session on 1.1x volume"
    ],
    "headlines": [
-    "Lovesac Stock Sinks to 52-Week Low - Here's Why"
+    "Why Is GameStop Stock Sinking Friday?",
+    "GameStop Stock Tumbles After the Close: Here's Why"
    ],
-   "stopPrice": 5.94
+   "stopPrice": 21.18
   },
   {
-   "symbol": "BIRK",
+   "symbol": "RH",
    "bias": "Long watch",
-   "score": 7,
-   "price": 26.36,
-   "changePct": -18.93,
-   "rsi": 25.1,
+   "score": 8,
+   "price": 72.6,
+   "changePct": -12.67,
+   "rsi": 20.0,
    "reasons": [
-    "1 Benzinga headline(s)",
-    "Bot: RSI 25 oversold (buy zone ≤30)",
-    "Moved -18.9% last session on 1.5x volume"
+    "2 Benzinga headline(s)",
+    "Bot: RSI 20 oversold (buy zone ≤30)",
+    "Moved -12.7% last session on 0.7x volume"
    ],
    "headlines": [
-    "Birkenstock Stock Crashes to 52-Week Low on Growth Slowdown Fears"
+    "RH Stock Sinks to 52-Week Low - Here's Why",
+    "RH Stock Falls Further After Q3 Results, Slashed Guidance Disappoint"
    ],
-   "stopPrice": 25.04
+   "stopPrice": 68.97
   },
   {
-   "symbol": "SNDK",
+   "symbol": "MSTR",
    "bias": "Long watch",
    "score": 5,
-   "price": 93.41,
-   "changePct": -0.03,
-   "rsi": 19.1,
+   "price": 61.35,
+   "changePct": -4.57,
+   "rsi": 27.9,
    "reasons": [
     "1 Benzinga headline(s)",
-    "Bot: RSI 19 oversold (buy zone ≤30)"
+    "Bot: RSI 28 oversold (buy zone ≤30)"
    ],
    "headlines": [
-    "Sandisk Stock Is Falling Thursday: What's Going On?"
+    "How Tokenized STRC Topped NVDA as DeFi's Most Active Stock Token"
    ],
-   "stopPrice": 88.74
+   "stopPrice": 58.28
   },
   {
    "symbol": "CHWY",
    "bias": "Fade watch",
    "score": 4,
-   "price": 26.09,
-   "changePct": -1.06,
-   "rsi": 73.0,
+   "price": 25.98,
+   "changePct": 0.78,
+   "rsi": 71.5,
    "reasons": [
     "1 Benzinga headline(s)",
-    "Bot: RSI 73 overbought (sell zone ≥70)"
+    "Bot: RSI 72 overbought (sell zone ≥70)"
    ],
    "headlines": [
-    "Why Is Chewy Stock Gaining Thursday?"
+    "Why Is Chewy Stock Falling Friday?"
    ],
    "stopPrice": null
   },
   {
-   "symbol": "RKT",
-   "bias": "News",
-   "score": 3,
-   "price": 15.25,
-   "changePct": -1.26,
-   "rsi": 59.6,
+   "symbol": "PL",
+   "bias": "Momentum",
+   "score": 4,
+   "price": 10.82,
+   "changePct": -12.74,
+   "rsi": 41.6,
    "reasons": [
-    "1 Benzinga headline(s)",
-    "FDA headline",
-    "Upgrade headline"
+    "2 Benzinga headline(s)",
+    "Moved -12.7% last session on 0.4x volume"
    ],
    "headlines": [
-    "William Blair Initiates Coverage on Rocket Companies With Outperform Rating"
+    "Planet Labs Stock Crashes to 52-Week Low - Here's Why",
+    "Planet Labs Stock Tumbles Despite Q3 Beats, Largest Contract Win Ever"
    ],
    "stopPrice": null
   },
   {
-   "symbol": "HIG",
-   "bias": "News",
-   "score": 2,
-   "price": 131.92,
-   "changePct": -1.03,
-   "rsi": 38.8,
+   "symbol": "DELL",
+   "bias": "Momentum",
+   "score": 4,
+   "price": 308.31,
+   "changePct": -6.58,
+   "rsi": 40.8,
    "reasons": [
-    "1 Benzinga headline(s)",
-    "Downgrade headline"
+    "2 Benzinga headline(s)",
+    "Moved -6.6% last session on 0.2x volume"
    ],
    "headlines": [
-    "Barclays Downgrades The Hartford to Equalweight"
+    "Why Is Dell Technologies Stock Falling Friday?",
+    "Why Is Dell Technologies Stock Falling Friday?"
    ],
    "stopPrice": null
   }
  ],
  "benzinga": [
   {
-   "headline": "Lovesac Stock Sinks to 52-Week Low - Here's Why",
-   "url": "https://www.benzinga.com/markets/earnings/26/12/64033165/lovesac-stock-sinks-to-52-week-low-heres-why",
+   "headline": "Why Is Carnival Stock Gaining Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64071122/why-is-carnival-stock-gaining-friday",
    "symbols": [
-    "LOVE"
+    "CCL",
+    "NCLH",
+    "RCL"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T14:51:44Z",
+   "createdAt": "2026-12-11T14:31:39Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "LOVE",
-     "price": 6.25,
-     "changePct": -46.67,
-     "rsi": 14.2,
-     "tags": [
-      "🔥 Unusual",
-      "Big drop",
-      "Oversold"
-     ]
-    }
-   ]
-  },
-  {
-   "headline": "EXCLUSIVE: SpaceX, Kalshi and Anthropic Are the New ETF Prize. Expert Highlights the Risk Investors May Be Overlooking",
-   "url": "https://www.benzinga.com/etfs/specialty-etfs/26/12/64032922/exclusive-spacex-kalshi-and-anthropic-are-the-new-etf-prize-expert-highlights-the-risk-investors-may-be-overlooking",
-   "symbols": [
-    "ANT",
-    "XOVR",
-    "SPCX"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:49:44Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "ANT",
-     "price": 123.27,
-     "changePct": 3.89,
-     "rsi": 67.1,
+     "symbol": "CCL",
+     "price": 30.02,
+     "changePct": 3.13,
+     "rsi": 57.4,
      "tags": []
     },
     {
-     "symbol": "XOVR",
-     "price": 19.98,
-     "changePct": 0.03,
-     "rsi": 52.0,
+     "symbol": "NCLH",
+     "price": 19.3,
+     "changePct": 2.96,
+     "rsi": 61.5,
      "tags": []
     },
     {
-     "symbol": "SPCX",
-     "price": 142.92,
-     "changePct": 3.58,
-     "rsi": 54.6,
+     "symbol": "RCL",
+     "price": 338.01,
+     "changePct": 3.52,
+     "rsi": 59.8,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Aligos Therapeutics Slashes 60% of Workforce to Preserve Cash, Prioritize Hepatitis B Drugs",
-   "url": "https://www.benzinga.com/markets/biotech/26/12/64030376/aligos-therapeutics-slashes-60-of-workforce-to-preserve-cash-prioritize-hepatitis-b-drugs",
-   "symbols": [
-    "ALGS"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:28:12Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "ALGS",
-     "price": 1.9,
-     "changePct": 0.8,
-     "rsi": 40.8,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Has Bitcoin Bottomed? Research Identifies 3 Signals to Watch",
-   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64030212/has-bitcoin-bottomed-research-identifies-3-signals-to-watch",
-   "symbols": [],
-   "tags": [],
-   "createdAt": "2026-12-10T14:22:54Z",
-   "source": "Benzinga",
-   "bot": []
-  },
-  {
-   "headline": "Marvell Technology Stock Is Falling Thursday: What's Going On?",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64030121/marvell-technology-stock-is-falling-thursday-whats-going-on",
-   "symbols": [
-    "AMD",
-    "MRVL",
-    "AMZN",
-    "GOOGL",
-    "GOOG"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:20:10Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "AMD",
-     "price": 442.13,
-     "changePct": 0.96,
-     "rsi": 45.8,
-     "tags": []
-    },
-    {
-     "symbol": "MRVL",
-     "price": 155.36,
-     "changePct": 0.95,
-     "rsi": 47.7,
-     "tags": []
-    },
-    {
-     "symbol": "AMZN",
-     "price": 257.47,
-     "changePct": -0.03,
-     "rsi": 50.2,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Inflation Holds Firm at 3.7% in November, Vindicating Fed's Rate Hike (UPDATED)",
-   "url": "https://www.benzinga.com/markets/economic-data/26/12/64028873/november-inflation-cpi-data",
-   "symbols": [
-    "SPY",
-    "CPI",
-    "SPY",
-    "QQQ"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:17:04Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "SPY",
-     "price": 721.89,
-     "changePct": -0.38,
-     "rsi": 42.6,
-     "tags": []
-    },
-    {
-     "symbol": "SPY",
-     "price": 721.89,
-     "changePct": -0.38,
-     "rsi": 42.6,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Why Is Acrivon Therapeutics Stock Falling Thursday?",
-   "url": "https://www.benzinga.com/markets/biotech/26/12/64029791/why-is-acrivon-therapeutics-stock-falling-thursday",
-   "symbols": [
-    "ACRV"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:11:16Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "ACRV",
-     "price": 0.43,
-     "changePct": -52.3,
-     "rsi": 18.0,
-     "tags": [
-      "Big drop",
-      "Oversold"
-     ]
-    }
-   ]
-  },
-  {
-   "headline": "AMD Stock Is Falling Thursday: What's Going On?",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64029639/amd-stock-is-falling-thursday-whats-going-on",
+   "headline": "What's Going On With AMD Stock Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64070859/whats-going-on-with-amd-stock-friday-9",
    "symbols": [
     "AMD",
     "AMD",
-    "AMZN",
-    "GOOGL",
-    "AVGO"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:05:49Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "AMD",
-     "price": 442.13,
-     "changePct": 0.96,
-     "rsi": 45.8,
-     "tags": []
-    },
-    {
-     "symbol": "AMD",
-     "price": 442.13,
-     "changePct": 0.96,
-     "rsi": 45.8,
-     "tags": []
-    },
-    {
-     "symbol": "AMZN",
-     "price": 257.47,
-     "changePct": -0.03,
-     "rsi": 50.2,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Why Is CoreWeave Stock Falling Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64029136/why-is-coreweave-stock-falling-thursday",
-   "symbols": [
-    "CRWV",
     "META",
-    "NVDA",
-    "SPCX",
-    "ANT"
+    "AMZN",
+    "MSFT"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T13:56:42Z",
+   "createdAt": "2026-12-11T14:22:29Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "CRWV",
-     "price": 46.95,
-     "changePct": 0.0,
-     "rsi": 45.4,
+     "symbol": "AMD",
+     "price": 411.37,
+     "changePct": 0.97,
+     "rsi": 42.0,
+     "tags": []
+    },
+    {
+     "symbol": "AMD",
+     "price": 411.37,
+     "changePct": 0.97,
+     "rsi": 42.0,
      "tags": []
     },
     {
      "symbol": "META",
-     "price": 668.23,
-     "changePct": 2.63,
-     "rsi": 58.6,
-     "tags": []
-    },
-    {
-     "symbol": "NVDA",
-     "price": 131.47,
-     "changePct": -1.06,
-     "rsi": 33.4,
+     "price": 673.13,
+     "changePct": 3.63,
+     "rsi": 59.8,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Stock Market Today: Dow Jones, S&P 500 Futures Fall as November CPI Matches Estimates, Jobless Claims Rise — AVGO, ADBE, MTN Resorts in Focus (UPDATED)",
-   "url": "https://www.benzinga.com/markets/equities/26/12/64023892/stock-market-today-dow-jones-sp-500-futures-fall-ahead-of-cpi-report-avgo-adbe-mtn-resorts-in-focus",
-   "symbols": [
-    "SPY",
-    "SPY",
-    "MSTR",
-    "AVGO",
-    "QQQ"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T13:47:47Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "SPY",
-     "price": 721.89,
-     "changePct": -0.38,
-     "rsi": 42.6,
-     "tags": []
-    },
-    {
-     "symbol": "SPY",
-     "price": 721.89,
-     "changePct": -0.38,
-     "rsi": 42.6,
-     "tags": []
-    },
-    {
-     "symbol": "MSTR",
-     "price": 67.41,
-     "changePct": -3.81,
-     "rsi": 30.6,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Birkenstock Stock Crashes to 52-Week Low on Growth Slowdown Fears",
-   "url": "https://www.benzinga.com/markets/earnings/26/12/64028661/birkenstock-stock-crashes-to-52-week-low-on-growth-slowdown-fears",
-   "symbols": [
-    "BIRK"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T13:42:24Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "BIRK",
-     "price": 26.36,
-     "changePct": -18.93,
-     "rsi": 25.1,
-     "tags": [
-      "Big drop",
-      "Oversold"
-     ]
-    }
-   ]
-  },
-  {
-   "headline": "XRP at 80 Cents, Down 56% in 2026: Will 2027 Be Better?",
-   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64028108/xrp-at-80-cents-down-56-in-2026-will-2027-be-better",
+   "headline": "Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?",
+   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64070715/bitcoins-4-year-cycle-faces-crucial-test-40000-bottom-or-2027-recovery",
    "symbols": [],
    "tags": [],
-   "createdAt": "2026-12-10T13:30:09Z",
+   "createdAt": "2026-12-11T14:15:05Z",
    "source": "Benzinga",
    "bot": []
   },
   {
-   "headline": "What's Going On With Fervo Energy Stock Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64027891/whats-going-on-with-fervo-energy-stock-thursday-2",
+   "headline": "What's Going On With Apple Stock Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64070161/whats-going-on-with-apple-stock-friday-2",
    "symbols": [
-    "FRVO",
-    "GOOGL",
-    "GOOG"
+    "AAPL",
+    "QCOM"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T13:23:23Z",
+   "createdAt": "2026-12-11T13:57:52Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "FRVO",
-     "price": 12.67,
-     "changePct": -1.25,
-     "rsi": 57.7,
-     "tags": []
-    },
-    {
-     "symbol": "GOOGL",
-     "price": 280.75,
-     "changePct": -0.65,
-     "rsi": 42.9,
-     "tags": []
-    },
-    {
-     "symbol": "GOOG",
-     "price": 276.9,
-     "changePct": -0.58,
+     "symbol": "AAPL",
+     "price": 340.77,
+     "changePct": -0.17,
      "rsi": 42.1,
      "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Coinbase, Ripple Join Quantum Fight, but Bitcoin's Fix Could Stretch Beyond 2027",
-   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64027241/coinbase-ripple-join-quantum-fight-but-bitcoins-fix-could-stretch-beyond-2027",
-   "symbols": [
-    "MSTR",
-    "COIN",
-    "PYPL",
-    "ANT"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T13:05:21Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "MSTR",
-     "price": 67.41,
-     "changePct": -3.81,
-     "rsi": 30.6,
-     "tags": []
     },
     {
-     "symbol": "COIN",
-     "price": 105.09,
-     "changePct": -2.16,
-     "rsi": 40.9,
-     "tags": []
-    },
-    {
-     "symbol": "PYPL",
-     "price": 55.49,
-     "changePct": -2.35,
+     "symbol": "QCOM",
+     "price": 153.55,
+     "changePct": 1.07,
      "rsi": 41.4,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Why Is IREN Stock Falling Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64027016/why-is-iren-stock-falling-thursday-2",
+   "headline": "Dan Ives Sees an ‘Underappreciated Quantum Story’ Behind IBM’s $305 Price Target",
+   "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/12/64070073/ibm-quantum-opportunity",
    "symbols": [
-    "IREN",
-    "NVDA",
-    "NBIS",
-    "CRWV"
+    "IBM",
+    "IBM"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T13:01:10Z",
+   "createdAt": "2026-12-11T13:55:01Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "IREN",
-     "price": 14.3,
-     "changePct": -0.03,
-     "rsi": 39.1,
+     "symbol": "IBM",
+     "price": 277.48,
+     "changePct": -0.31,
+     "rsi": 65.0,
      "tags": []
     },
     {
-     "symbol": "NVDA",
-     "price": 131.47,
-     "changePct": -1.06,
-     "rsi": 33.4,
-     "tags": []
-    },
-    {
-     "symbol": "NBIS",
-     "price": 98.48,
-     "changePct": -1.62,
-     "rsi": 42.7,
+     "symbol": "IBM",
+     "price": 277.48,
+     "changePct": -0.31,
+     "rsi": 65.0,
      "tags": []
     }
    ]
   },
   {
-   "headline": "What's Going On With NVIDIA Stock Thursday?",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64026441/whats-going-on-with-nvidia-stock-thursday-7",
+   "headline": "Why Is GameStop Stock Sinking Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64069831/why-is-gamestop-stock-sinking-friday",
    "symbols": [
-    "AMD",
-    "NVDA",
-    "AMZN",
-    "GOOGL",
-    "AVGO"
+    "EBAY",
+    "GME",
+    "EBAY",
+    "XRT",
+    "FNDA"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T12:40:57Z",
+   "createdAt": "2026-12-11T13:46:56Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "AMD",
-     "price": 442.13,
-     "changePct": 0.96,
-     "rsi": 45.8,
+     "symbol": "EBAY",
+     "price": 104.44,
+     "changePct": 2.96,
+     "rsi": 35.5,
      "tags": []
     },
-    {
-     "symbol": "NVDA",
-     "price": 131.47,
-     "changePct": -1.06,
-     "rsi": 33.4,
-     "tags": []
-    },
-    {
-     "symbol": "AMZN",
-     "price": 257.47,
-     "changePct": -0.03,
-     "rsi": 50.2,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Why Is Strategy Stock Falling Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64025568/why-is-strategy-stock-falling-thursday",
-   "symbols": [
-    "MSTR",
-    "CIFR",
-    "BMNR"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T12:03:14Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "MSTR",
-     "price": 67.41,
-     "changePct": -3.81,
-     "rsi": 30.6,
-     "tags": []
-    },
-    {
-     "symbol": "CIFR",
-     "price": 7.92,
-     "changePct": 4.55,
-     "rsi": 55.5,
-     "tags": []
-    },
-    {
-     "symbol": "BMNR",
-     "price": 11.99,
-     "changePct": -4.16,
-     "rsi": 32.8,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Adobe CEO Says AI Is a 'Headwind' in Some Areas",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64025259/adobe-ceo-says-ai-is-a-headwind-in-some-areas",
-   "symbols": [
-    "ADBE"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T11:50:40Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "ADBE",
-     "price": 204.08,
-     "changePct": -1.97,
-     "rsi": 30.5,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "GameStop Got 'a Good Exit Price' at $85,200, Bitwise Exec Says",
-   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64025198/gamestop-got-a-good-exit-price-at-85200-bitwise-exec-says",
-   "symbols": [
-    "GME"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T11:45:09Z",
-   "source": "Benzinga",
-   "bot": [
     {
      "symbol": "GME",
-     "price": 25.39,
-     "changePct": 0.22,
-     "rsi": 47.7,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "What's Going On With Farmmi Stock Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64025056/whats-going-on-with-farmmi-stock-thursday",
-   "symbols": [
-    "FAMI"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T11:40:28Z",
-   "source": "Benzinga",
-   "bot": [
-    {
-     "symbol": "FAMI",
-     "price": 0.28,
-     "changePct": -85.89,
-     "rsi": 50.3,
+     "price": 22.29,
+     "changePct": -11.65,
+     "rsi": 28.4,
      "tags": [
-      "Big drop"
+      "Big drop",
+      "Oversold"
      ]
+    },
+    {
+     "symbol": "EBAY",
+     "price": 104.44,
+     "changePct": 2.96,
+     "rsi": 35.5,
+     "tags": []
     }
    ]
   },
   {
-   "headline": "Why Is Cipher Digital Stock Falling Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64024918/why-is-cipher-digital-stock-falling-thursday",
+   "headline": "Stock Market Today: Dow, S&P 500, Nasdaq 100 Futures Trade Mixed as Trump’s Council Hails ‘Fantastic’ November Inflation Numbers — GME, COST, PL in Focus (UPDATED)",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64066206/stock-market-today-dow-jones-sp-500-futures-fall-as-trumps-council-hails-fantastic-november-inflation-numbers-gme-cost-pl-in-focus",
    "symbols": [
-    "CIFR",
-    "MSTR",
-    "WGMI",
-    "NODE",
-    "BMNR"
+    "SPY",
+    "EBAY",
+    "SPY",
+    "GME",
+    "QQQ"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T11:30:08Z",
+   "createdAt": "2026-12-11T13:44:47Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "CIFR",
-     "price": 7.92,
-     "changePct": 4.55,
-     "rsi": 55.5,
+     "symbol": "SPY",
+     "price": 704.11,
+     "changePct": 0.09,
+     "rsi": 36.0,
      "tags": []
     },
     {
-     "symbol": "MSTR",
-     "price": 67.41,
-     "changePct": -3.81,
-     "rsi": 30.6,
+     "symbol": "EBAY",
+     "price": 104.44,
+     "changePct": 2.96,
+     "rsi": 35.5,
      "tags": []
     },
     {
-     "symbol": "WGMI",
-     "price": 23.68,
-     "changePct": 0.38,
-     "rsi": 45.0,
+     "symbol": "SPY",
+     "price": 704.11,
+     "changePct": 0.09,
+     "rsi": 36.0,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Why Is Chewy Stock Gaining Thursday?",
-   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64024836/why-is-chewy-stock-gaining-thursday",
+   "headline": "Why Is Chewy Stock Falling Friday?",
+   "url": "https://www.benzinga.com/markets/buybacks/26/12/64069553/why-is-chewy-stock-falling-friday",
    "symbols": [
     "CHWY"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T11:18:57Z",
+   "createdAt": "2026-12-11T13:38:01Z",
    "source": "Benzinga",
    "bot": [
     {
      "symbol": "CHWY",
-     "price": 26.09,
-     "changePct": -1.06,
-     "rsi": 73.0,
+     "price": 25.98,
+     "changePct": 0.78,
+     "rsi": 71.5,
      "tags": [
       "Overbought"
      ]
@@ -717,392 +341,705 @@
    ]
   },
   {
-   "headline": "Micron Technology Stock Is Falling Thursday: What's Going On?",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64024494/micron-technology-stock-is-falling-thursday-whats-going-on-2",
+   "headline": "What's Going On With NVIDIA Stock Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64069216/whats-going-on-with-nvidia-stock-friday-9",
    "symbols": [
-    "MU",
-    "AAPL",
-    "SSNLF",
     "NVDA",
-    "TRFK"
+    "IREN",
+    "NBIS",
+    "CRWV",
+    "SQS"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T11:04:11Z",
+   "createdAt": "2026-12-11T13:23:55Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "MU",
-     "price": 769.14,
-     "changePct": 4.11,
-     "rsi": 52.8,
+     "symbol": "NVDA",
+     "price": 125.29,
+     "changePct": -0.12,
+     "rsi": 31.1,
      "tags": []
     },
     {
-     "symbol": "AAPL",
-     "price": 351.05,
-     "changePct": -0.37,
-     "rsi": 51.8,
+     "symbol": "IREN",
+     "price": 12.82,
+     "changePct": -6.63,
+     "rsi": 35.6,
+     "tags": []
+    },
+    {
+     "symbol": "NBIS",
+     "price": 85.22,
+     "changePct": -5.55,
+     "rsi": 38.2,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Sandisk Stock Is Falling Thursday: What's Going On?",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64024139/sandisk-stock-is-falling-thursday-whats-going-on-2",
+   "headline": "A Bitcoin Recovery? 'Massive Quantitative Easing' Needed First, Expert Says",
+   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64069176/a-bitcoin-recovery-massive-quantitative-easing-needed-first-expert-says",
+   "symbols": [],
+   "tags": [],
+   "createdAt": "2026-12-11T13:20:07Z",
+   "source": "Benzinga",
+   "bot": []
+  },
+  {
+   "headline": "Stellantis Wins Government Backing to Redevelop Its Brampton Auto Plant",
+   "url": "https://www.benzinga.com/markets/equities/26/12/64068926/stellantis-wins-government-backing-to-redevelop-its-brampton-auto-plant",
    "symbols": [
-    "SNDK",
-    "AAPL",
-    "SSNLF",
-    "MU",
-    "FPX"
+    "STLA"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T10:41:55Z",
+   "createdAt": "2026-12-11T13:07:07Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "SNDK",
-     "price": 93.41,
-     "changePct": -0.03,
-     "rsi": 19.1,
+     "symbol": "STLA",
+     "price": 3.35,
+     "changePct": 3.88,
+     "rsi": 37.7,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Cathie Wood Goes Nuclear, Loads Up on CRISPR and Defense Stocks for Third Straight Day",
+   "url": "https://www.benzinga.com/etfs/specialty-etfs/26/12/64068699/cathie-wood-goes-nuclear-loads-up-on-crispr-defense-stocks-again",
+   "symbols": [
+    "ARKK",
+    "ARKG",
+    "CRSP",
+    "BEAM",
+    "ARKX"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T13:00:06Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "ARKK",
+     "price": 68.46,
+     "changePct": -0.65,
+     "rsi": 40.2,
+     "tags": []
+    },
+    {
+     "symbol": "ARKG",
+     "price": 41.51,
+     "changePct": -1.12,
+     "rsi": 41.2,
+     "tags": []
+    },
+    {
+     "symbol": "CRSP",
+     "price": 43.83,
+     "changePct": -1.7,
+     "rsi": 44.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Why Is Micron Stock Surging Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64068546/why-is-micron-stock-surging-friday",
+   "symbols": [
+    "MU",
+    "SSNLF",
+    "SKHY"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T12:50:33Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "MU",
+     "price": 736.52,
+     "changePct": 3.74,
+     "rsi": 50.1,
+     "tags": []
+    },
+    {
+     "symbol": "SKHY",
+     "price": 125.66,
+     "changePct": 0.85,
+     "rsi": 47.1,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Bitcoin Fell in January After 2 of 3 Similar Q4 Sell-Offs: Will 2027 Follow?",
+   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64068161/bitcoin-fell-in-january-after-2-of-3-similar-q4-sell-offs-will-2027-follow",
+   "symbols": [],
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-12-11T12:27:31Z",
+   "source": "Benzinga",
+   "bot": []
+  },
+  {
+   "headline": "Planet Labs Stock Crashes to 52-Week Low - Here's Why",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64068092/planet-labs-stock-crashes-to-52-week-low-heres-why",
+   "symbols": [
+    "SPACE",
+    "PL",
+    "NVDA",
+    "SPACE"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T12:19:29Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "PL",
+     "price": 10.82,
+     "changePct": -12.74,
+     "rsi": 41.6,
+     "tags": [
+      "Big drop"
+     ]
+    },
+    {
+     "symbol": "NVDA",
+     "price": 125.29,
+     "changePct": -0.12,
+     "rsi": 31.1,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Why Is Dell Technologies Stock Falling Friday?",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64066434/why-is-dell-technologies-stock-falling-friday",
+   "symbols": [
+    "DELL",
+    "DELL",
+    "NVDA",
+    "IREN",
+    "NBIS"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T10:44:43Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "DELL",
+     "price": 308.31,
+     "changePct": -6.58,
+     "rsi": 40.8,
+     "tags": []
+    },
+    {
+     "symbol": "DELL",
+     "price": 308.31,
+     "changePct": -6.58,
+     "rsi": 40.8,
+     "tags": []
+    },
+    {
+     "symbol": "NVDA",
+     "price": 125.29,
+     "changePct": -0.12,
+     "rsi": 31.1,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "RH Stock Sinks to 52-Week Low - Here's Why",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64066112/rh-stock-sinks-to-52-week-low-heres-why",
+   "symbols": [
+    "RH"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T10:11:14Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "RH",
+     "price": 72.6,
+     "changePct": -12.67,
+     "rsi": 20.0,
+     "tags": [
+      "Big drop",
+      "Oversold"
+     ]
+    }
+   ]
+  },
+  {
+   "headline": "Costco Wants to Be First to Cut Prices and Last to Raise Them",
+   "url": "https://www.benzinga.com/markets/earnings/26/12/64065935/costco-wants-to-be-first-to-cut-prices-and-last-to-raise-them",
+   "symbols": [
+    "COST"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T09:46:31Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "COST",
+     "price": 1060.7,
+     "changePct": -0.58,
+     "rsi": 45.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "How Tokenized STRC Topped NVDA as DeFi's Most Active Stock Token",
+   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64063440/how-tokenized-strc-topped-nvda-as-defis-most-active-stock-token",
+   "symbols": [
+    "MSTR",
+    "STRC"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T23:06:05Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "MSTR",
+     "price": 61.35,
+     "changePct": -4.57,
+     "rsi": 27.9,
      "tags": [
       "Oversold"
      ]
     },
     {
-     "symbol": "AAPL",
-     "price": 351.05,
-     "changePct": -0.37,
-     "rsi": 51.8,
+     "symbol": "STRC",
+     "price": 91.52,
+     "changePct": -0.29,
+     "rsi": 40.8,
      "tags": []
     }
    ]
   },
   {
-   "headline": "TSMC's November Sales Show Strong Annual Growth, Sequential Weakness",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64023860/tsmcs-november-sales-show-strong-annual-growth-sequential-weakness",
+   "headline": "RH Stock Falls Further After Q3 Results, Slashed Guidance Disappoint",
+   "url": "https://www.benzinga.com/markets/earnings/26/12/64062722/rh-stock-falls-further-after-q3-results-slashed-guidance-disappoint",
    "symbols": [
-    "AMD",
-    "TSM",
-    "AAPL",
-    "AVGO",
-    "QCOM"
+    "RH"
    ],
-   "tags": [],
-   "createdAt": "2026-12-10T10:20:54Z",
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-12-10T22:01:31Z",
    "source": "Benzinga",
    "bot": [
     {
-     "symbol": "AMD",
-     "price": 442.13,
-     "changePct": 0.96,
-     "rsi": 45.8,
+     "symbol": "RH",
+     "price": 72.6,
+     "changePct": -12.67,
+     "rsi": 20.0,
+     "tags": [
+      "Big drop",
+      "Oversold"
+     ]
+    }
+   ]
+  },
+  {
+   "headline": "GameStop Stock Tumbles After the Close: Here's Why",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64062511/gamestop-stock-tumbles-after-the-close-heres-why",
+   "symbols": [
+    "EBAY",
+    "GME",
+    "EBAY"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T21:55:36Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "EBAY",
+     "price": 104.44,
+     "changePct": 2.96,
+     "rsi": 35.5,
      "tags": []
     },
     {
-     "symbol": "TSM",
-     "price": 338.81,
-     "changePct": -0.74,
-     "rsi": 40.2,
-     "tags": []
+     "symbol": "GME",
+     "price": 22.29,
+     "changePct": -11.65,
+     "rsi": 28.4,
+     "tags": [
+      "Big drop",
+      "Oversold"
+     ]
     },
     {
-     "symbol": "AAPL",
-     "price": 351.05,
-     "changePct": -0.37,
-     "rsi": 51.8,
+     "symbol": "EBAY",
+     "price": 104.44,
+     "changePct": 2.96,
+     "rsi": 35.5,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Jefferies Adjusts Chipotle Mexican Grill Price Target to $38 From $32",
-   "url": "https://www.marketscreener.com/news/jefferies-adjusts-chipotle-mexican-grill-price-target-to-38-from-32-ce7850d8d988f22d",
+   "headline": "Stitch Fix Stock Rallies After Q1 Earnings — Here's Why",
+   "url": "https://www.benzinga.com/markets/earnings/26/12/64062268/sfix-q1-fy27-earnings",
    "symbols": [
-    "CMG"
+    "SFIX"
+   ],
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-12-10T21:38:40Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "SFIX",
+     "price": 3.15,
+     "changePct": 41.03,
+     "rsi": 65.0,
+     "tags": [
+      "Big gainer"
+     ]
+    }
+   ]
+  },
+  {
+   "headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
+   "url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
+   "symbols": [
+    "COST"
+   ],
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-12-10T21:35:38Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "COST",
+     "price": 1060.7,
+     "changePct": -0.58,
+     "rsi": 45.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Planet Labs Stock Tumbles Despite Q3 Beats, Largest Contract Win Ever",
+   "url": "https://www.benzinga.com/markets/earnings/26/12/64061712/pl-q3-fy26-earnings",
+   "symbols": [
+    "SPACE",
+    "PL",
+    "SPACE"
+   ],
+   "tags": [
+    "Earnings"
+   ],
+   "createdAt": "2026-12-10T21:22:46Z",
+   "source": "Benzinga",
+   "bot": [
+    {
+     "symbol": "PL",
+     "price": 10.82,
+     "changePct": -12.74,
+     "rsi": 41.6,
+     "tags": [
+      "Big drop"
+     ]
+    }
+   ]
+  },
+  {
+   "headline": "Bitcoin Fell 10% During Two Trump-Era Shutdowns: Is Another Sell-Off Coming?",
+   "url": "https://www.benzinga.com/crypto/cryptocurrency/26/12/64056820/bitcoin-fell-10-during-two-trump-era-shutdowns-is-another-sell-off-coming",
+   "symbols": [],
+   "tags": [],
+   "createdAt": "2026-12-10T20:00:07Z",
+   "source": "Benzinga",
+   "bot": []
+  },
+  {
+   "headline": "Mizuho Adjusts Price Target on Realty Income to $62 From $59",
+   "url": "https://www.marketscreener.com/news/mizuho-adjusts-price-target-on-realty-income-to-62-from-59-ce7850d8d18ef02d",
+   "symbols": [
+    "O"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T14:34:25Z",
+   "createdAt": "2026-12-11T14:34:03Z",
    "source": "fiscal.ai",
    "bot": [
     {
-     "symbol": "CMG",
-     "price": 39.71,
-     "changePct": -2.65,
-     "rsi": 65.5,
+     "symbol": "O",
+     "price": 59.21,
+     "changePct": 1.06,
+     "rsi": 52.2,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Jefferies Adjusts Domino's Pizza Price Target to $360 From $320",
-   "url": "https://www.marketscreener.com/news/jefferies-adjusts-domino-s-pizza-price-target-to-360-from-320-ce7850d8d988f220",
+   "headline": "Morgan Stanley Adjusts Price Target on Expand Energy to $111 From $120",
+   "url": "https://www.marketscreener.com/news/morgan-stanley-adjusts-price-target-on-expand-energy-to-111-from-120-ce7850d8d18af724",
    "symbols": [
-    "DPZ"
+    "EXE"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T14:34:12Z",
+   "createdAt": "2026-12-11T14:33:56Z",
    "source": "fiscal.ai",
    "bot": [
     {
-     "symbol": "DPZ",
-     "price": 365.21,
-     "changePct": -1.27,
-     "rsi": 65.7,
+     "symbol": "EXE",
+     "price": 82.33,
+     "changePct": -2.71,
+     "rsi": 38.4,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Victory Capital Reports November 2026 Total Client Assets",
-   "url": "https://www.marketscreener.com/news/victory-capital-posts-lower-assets-under-management-in-november-ce7850d8d98bf122",
+   "headline": "Goldman Sachs Initiates Coverage on Columbia Sportswear With Neutral Rating",
+   "url": "https://www.marketscreener.com/news/goldman-sachs-initiates-coverage-on-columbia-sportswear-with-neutral-rating-71-price-target-ce7850d8d18ef620",
    "symbols": [
-    "VCTR"
+    "COLM"
    ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:56Z",
+   "tags": [
+    "Upgrade"
+   ],
+   "createdAt": "2026-12-11T14:33:53Z",
    "source": "fiscal.ai",
    "bot": [
     {
-     "symbol": "VCTR",
-     "price": 124.2,
-     "changePct": -1.05,
-     "rsi": 55.7,
+     "symbol": "COLM",
+     "price": 69.8,
+     "changePct": -2.61,
+     "rsi": 42.9,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Barclays Downgrades The Hartford to Equalweight",
-   "url": "https://www.marketscreener.com/news/barclays-downgrades-hartford-insurance-to-equalweight-from-overweight-price-target-is-147-ce7850dbd08bf02c",
+   "headline": "Keefe, Bruyette & Woods Upgrades Neptune Insurance to Outperform",
+   "url": "https://www.marketscreener.com/news/keefe-bruyette-woods-upgrades-neptune-insurance-to-outperform-from-market-perform-price-target-i-ce7850d8d18afe26",
    "symbols": [
-    "HIG"
+    "NP"
+   ],
+   "tags": [
+    "Upgrade"
+   ],
+   "createdAt": "2026-12-11T14:33:48Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "NP",
+     "price": 26.45,
+     "changePct": -4.05,
+     "rsi": 38.7,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "BofA Securities Downgrades Atmus Filtration Technologies to Neutral",
+   "url": "https://www.marketscreener.com/news/bofa-securities-downgrades-atmus-filtration-technologies-to-neutral-from-buy-64-price-target-ce7850d8d18ff027",
+   "symbols": [
+    "ATMU"
    ],
    "tags": [
     "Downgrade"
    ],
-   "createdAt": "2026-12-10T14:33:50Z",
+   "createdAt": "2026-12-11T14:33:42Z",
    "source": "fiscal.ai",
    "bot": [
     {
-     "symbol": "HIG",
-     "price": 131.92,
-     "changePct": -1.03,
-     "rsi": 38.8,
+     "symbol": "ATMU",
+     "price": 53.14,
+     "changePct": -0.93,
+     "rsi": 49.6,
      "tags": []
     }
    ]
   },
   {
-   "headline": "Morningstar Adds Take-Two Interactive to December 'Sell' List",
-   "url": "https://www.moomoo.com/news/post/1007246515/morningstar-releases-its-december-sell-list-apple-aaplus-and-take",
+   "headline": "Apotex Health Corp. Announces Closing of Secondary Share Offering",
+   "url": "https://www.newswire.ca/news-releases/apotex-health-corp-announces-closing-of-bought-deal-secondary-offering-and-concurrent-block-trade-and-exercise-of-over-allotment-option-in-full-819505663.html",
    "symbols": [
-    "TTWO"
+    "APTX"
    ],
    "tags": [],
-   "createdAt": "2026-12-10T14:33:45Z",
+   "createdAt": "2026-12-11T14:33:34Z",
    "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "TTWO",
-     "price": 233.22,
-     "changePct": -3.03,
-     "rsi": 56.3,
-     "tags": []
-    }
-   ]
+   "bot": []
   },
   {
-   "headline": "Roth Capital Adjusts Take-Two Interactive Software Price Target to $296 From $272",
-   "url": "https://www.marketscreener.com/news/roth-capital-adjusts-take-two-interactive-software-price-target-to-296-from-272-ce7850d8d988f026",
+   "headline": "Keefe, Bruyette & Woods Upgrades Lemonade to Outperform",
+   "url": "https://www.marketscreener.com/news/keefe-bruyette-woods-upgrades-lemonade-to-outperform-from-market-perform-price-target-is-48-ce7850d8d18af526",
    "symbols": [
-    "TTWO"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:45Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "TTWO",
-     "price": 233.22,
-     "changePct": -3.03,
-     "rsi": 56.3,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Jefferies & Co. Adjusts Darden Restaurants Price Target to $220 From $200",
-   "url": "https://www.marketscreener.com/news/jefferies-co-adjusts-darden-restaurants-price-target-to-220-from-200-ce7850d8d988f223",
-   "symbols": [
-    "DRI"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:43Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "DRI",
-     "price": 231.26,
-     "changePct": -1.08,
-     "rsi": 46.9,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Autonomous Adjusts Price Target on Moody's to $545 From $523",
-   "url": "https://www.marketscreener.com/news/autonomous-adjusts-price-target-on-moody-s-to-545-from-523-ce7850d8d98df220",
-   "symbols": [
-    "MCO"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:39Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "MCO",
-     "price": 488.86,
-     "changePct": -1.93,
-     "rsi": 49.2,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Analyst Action: Dianthus Therapeutics Price Target Adjusted",
-   "url": "https://www.moomoo.com/hans/news/post/1007262322",
-   "symbols": [
-    "DNTH"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:37Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "DNTH",
-     "price": 94.0,
-     "changePct": -4.15,
-     "rsi": 54.0,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "William Blair Initiates Coverage on Rocket Companies With Outperform Rating",
-   "url": "https://www.marketscreener.com/news/william-blair-initiates-coverage-on-rocket-companies-with-outperform-rating-ce7850dbd08eff25",
-   "symbols": [
-    "RKT"
-   ],
-   "tags": [
-    "FDA",
-    "Upgrade"
-   ],
-   "createdAt": "2026-12-10T14:33:23Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "RKT",
-     "price": 15.25,
-     "changePct": -1.26,
-     "rsi": 59.6,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Autonomous Research Adjusts Price Target on Cboe Global Markets to $352 From $327",
-   "url": "https://www.marketscreener.com/news/autonomous-research-adjusts-price-target-on-cboe-global-markets-to-352-from-327-ce7850d8d98df321",
-   "symbols": [
-    "CBOE"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:22Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "CBOE",
-     "price": 379,
-     "changePct": -1.31,
-     "rsi": 62.7,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Autonomous Research Adjusts Price Target for Intercontinental Exchange",
-   "url": "https://www.marketscreener.com/news/autonomous-adjusts-price-target-on-intercontinental-exchange-to-205-from-181-ce7850d8d98df327",
-   "symbols": [
-    "ICE"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:17Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "ICE",
-     "price": 182.5,
-     "changePct": -0.86,
-     "rsi": 64.4,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "HSBC Adjusts Price Target on Thermo Fisher Scientific to $780",
-   "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-thermo-fisher-scientific-to-780-from-740-ce7850d8d988f02c",
-   "symbols": [
-    "TMO"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:16Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "TMO",
-     "price": 683.5,
-     "changePct": -1.87,
-     "rsi": 46.9,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "BofA Securities Adjusts FactSet Research Systems Price Target to $250 From $212",
-   "url": "https://www.marketscreener.com/news/bofa-securities-adjusts-factset-research-systems-price-target-to-250-from-212-ce7850dbd081f424",
-   "symbols": [
-    "FDS"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-10T14:33:14Z",
-   "source": "fiscal.ai",
-   "bot": [
-    {
-     "symbol": "FDS",
-     "price": 326.23,
-     "changePct": -1.3,
-     "rsi": 51.9,
-     "tags": []
-    }
-   ]
-  },
-  {
-   "headline": "Deutsche Bank Raises Price Target on Marriott Vacations Worldwide",
-   "url": "https://www.marketscreener.com/news/deutsche-bank-lifts-price-target-on-marriott-vacations-worldwide-to-142-from-134-keeps-buy-rating-ce7850dbd081f22d",
-   "symbols": [
-    "VAC"
+    "LMND"
    ],
    "tags": [
     "Upgrade"
    ],
-   "createdAt": "2026-12-10T14:33:14Z",
+   "createdAt": "2026-12-11T14:33:30Z",
    "source": "fiscal.ai",
    "bot": [
     {
-     "symbol": "VAC",
-     "price": 126.99,
-     "changePct": 4.98,
-     "rsi": 68.7,
+     "symbol": "LMND",
+     "price": 35.69,
+     "changePct": 2.59,
+     "rsi": 38.2,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Goldman Sachs Adjusts Price Target on Constellation Energy to $313 From $318",
+   "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-constellation-energy-to-313-from-318-ce7850d8d18bf42d",
+   "symbols": [
+    "CEG"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:29Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "CEG",
+     "price": 228.76,
+     "changePct": -1.92,
+     "rsi": 38.2,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Leerink Partners Adjusts Price Target on Viatris to $25 From $24",
+   "url": "https://www.marketscreener.com/news/leerink-partners-adjusts-price-target-on-viatris-to-25-from-24-ce7850d8d18dff22",
+   "symbols": [
+    "VTRS"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:19Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "VTRS",
+     "price": 19.36,
+     "changePct": 0.36,
+     "rsi": 45.1,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Wells Fargo Adjusts Coinbase Global Price Target to $105 From $174",
+   "url": "https://www.marketscreener.com/news/wells-fargo-adjusts-coinbase-global-price-target-to-105-from-174-ce7850d8d18af127",
+   "symbols": [
+    "COIN"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:19Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "COIN",
+     "price": 98.47,
+     "changePct": -2.09,
+     "rsi": 37.4,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Goldman Sachs Adjusts Price Target on Consolidated Edison to $109 From $107",
+   "url": "https://www.marketscreener.com/news/goldman-sachs-adjusts-price-target-on-consolidated-edison-to-109-from-107-ce7850d8d18bfe2d",
+   "symbols": [
+    "ED"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:06Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "ED",
+     "price": 119.23,
+     "changePct": 0.4,
+     "rsi": 52.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Mizuho Securities Adjusts Equinix Price Target to $1,197 From $1,275",
+   "url": "https://www.marketscreener.com/news/mizuho-securities-adjusts-equinix-price-target-to-1-197-from-1-275-ce7850d8d18dff21",
+   "symbols": [
+    "EQIX"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:03Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "EQIX",
+     "price": 984.99,
+     "changePct": 0.67,
+     "rsi": 44.9,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Quaker Houghton Maintained at Buy by Freedom Capital Markets",
+   "url": "https://www.moomoo.com/hans/news/post/1007385137",
+   "symbols": [
+    "KWR"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:01Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "KWR",
+     "price": 142.84,
+     "changePct": 1.17,
+     "rsi": 36.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Quaker Houghton Price Target Maintained at $195.00",
+   "url": "https://www.moomoo.com/hans/news/post/1007384556",
+   "symbols": [
+    "KWR"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:33:01Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "KWR",
+     "price": 142.84,
+     "changePct": 1.17,
+     "rsi": 36.6,
+     "tags": []
+    }
+   ]
+  },
+  {
+   "headline": "Fineotex Chemical's CrudeChem Expands Partnership with Baker Hughes",
+   "url": "https://www.marketscreener.com/news/fineotex-chemical-s-crudechem-expands-partnership-with-baker-hughes-ce7850d8d18df024",
+   "symbols": [
+    "BKR"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T14:32:59Z",
+   "source": "fiscal.ai",
+   "bot": [
+    {
+     "symbol": "BKR",
+     "price": 46,
+     "changePct": -1.52,
+     "rsi": 38.5,
      "tags": []
     }
    ]
@@ -1117,7 +1054,7 @@
    "indication": "Generalized pustular psoriasis",
    "type": "PDUFA",
    "note": "BLA",
-   "daysAway": 2,
+   "daysAway": 1,
    "fromNews": false
   },
   {
@@ -1128,7 +1065,7 @@
    "indication": "Data presentations from many blood-cancer names",
    "type": "Conference",
    "note": "Cogent presenting bezuclastinib posters",
-   "daysAway": 2,
+   "daysAway": 1,
    "fromNews": false
   },
   {
@@ -1139,7 +1076,7 @@
    "indication": "Cushing's syndrome",
    "type": "PDUFA",
    "note": "NDA resubmission",
-   "daysAway": 7,
+   "daysAway": 6,
    "fromNews": false
   },
   {
@@ -1150,7 +1087,7 @@
    "indication": "Uncontrolled / resistant hypertension",
    "type": "PDUFA",
    "note": "NDA",
-   "daysAway": 12,
+   "daysAway": 11,
    "fromNews": false
   },
   {
@@ -1161,356 +1098,336 @@
    "indication": "Relapsed/refractory multiple myeloma",
    "type": "PDUFA",
    "note": "CAR-T BLA",
-   "daysAway": 13,
+   "daysAway": 12,
    "fromNews": false
   }
  ],
- "biotechUnusual": [
-  {
-   "symbol": "VNDA",
-   "price": 5.59,
-   "changePct": 30.61,
-   "volume": 154465,
-   "relVolume": 2.18,
-   "rsi": 73.0,
-   "tags": [
-    "📅 PDUFA in 2d",
-    "🔥 Unusual",
-    "Big gainer",
-    "Overbought"
-   ]
-  }
- ],
+ "biotechUnusual": [],
  "biotechTop": [
   {
-   "symbol": "VNDA",
-   "price": 5.59,
-   "changePct": 30.61,
-   "volume": 154465,
-   "relVolume": 2.18,
-   "rsi": 73.0,
+   "symbol": "CORT",
+   "price": 75.3,
+   "changePct": 9.06,
+   "volume": 33763,
+   "relVolume": 0.55,
+   "rsi": 50.5,
    "tags": [
-    "📅 PDUFA in 2d",
-    "🔥 Unusual",
-    "Big gainer",
+    "📅 PDUFA in 6d"
+   ]
+  },
+  {
+   "symbol": "LEGN",
+   "price": 17.1,
+   "changePct": 4.27,
+   "volume": 12036,
+   "relVolume": 0.07,
+   "rsi": 44.8,
+   "tags": []
+  },
+  {
+   "symbol": "RCKT",
+   "price": 2.26,
+   "changePct": -2.59,
+   "volume": 4423,
+   "relVolume": 0.04,
+   "rsi": 43.0,
+   "tags": []
+  },
+  {
+   "symbol": "VKTX",
+   "price": 41.13,
+   "changePct": 1.81,
+   "volume": 62112,
+   "relVolume": 0.29,
+   "rsi": 73.1,
+   "tags": [
     "Overbought"
    ]
   },
   {
-   "symbol": "BEAM",
-   "price": 28.18,
-   "changePct": -4.46,
-   "volume": 7188,
-   "relVolume": 0.05,
-   "rsi": 59.9,
-   "tags": []
-  },
-  {
-   "symbol": "PTGX",
-   "price": 149.31,
-   "changePct": 4.24,
-   "volume": 43079,
-   "relVolume": 1.39,
-   "rsi": 62.5,
-   "tags": []
-  },
-  {
-   "symbol": "CORT",
-   "price": 71.44,
-   "changePct": -3.73,
-   "volume": 1513,
-   "relVolume": 0.02,
-   "rsi": 43.6,
+   "symbol": "CAPR",
+   "price": 1.91,
+   "changePct": -1.8,
+   "volume": 3165,
+   "relVolume": 0.01,
+   "rsi": 29.0,
    "tags": [
-    "📅 PDUFA in 7d"
+    "Oversold"
    ]
   },
   {
-   "symbol": "SVRA",
-   "price": 3.8,
-   "changePct": -3.55,
-   "volume": 7446,
-   "relVolume": 0.02,
-   "rsi": 34.3,
-   "tags": []
-  },
-  {
-   "symbol": "ALNY",
-   "price": 174.2,
-   "changePct": -3.0,
-   "volume": 13995,
-   "relVolume": 0.07,
-   "rsi": 50.5,
-   "tags": []
-  },
-  {
-   "symbol": "ROIV",
-   "price": 44.45,
-   "changePct": -2.98,
-   "volume": 38477,
-   "relVolume": 0.1,
-   "rsi": 58.5,
+   "symbol": "CRSP",
+   "price": 43.83,
+   "changePct": -1.7,
+   "volume": 5641,
+   "relVolume": 0.06,
+   "rsi": 44.6,
    "tags": []
   },
   {
    "symbol": "SMMT",
-   "price": 24.97,
-   "changePct": -2.82,
-   "volume": 40259,
-   "relVolume": 0.06,
-   "rsi": 64.8,
+   "price": 24.36,
+   "changePct": -1.66,
+   "volume": 36030,
+   "relVolume": 0.05,
+   "rsi": 62.7,
    "tags": []
   },
   {
    "symbol": "ACAD",
-   "price": 18.32,
-   "changePct": -2.58,
-   "volume": 1813,
-   "relVolume": 0.02,
-   "rsi": 46.6,
+   "price": 18.07,
+   "changePct": 1.6,
+   "volume": 4270,
+   "relVolume": 0.04,
+   "rsi": 45.3,
    "tags": []
   },
   {
-   "symbol": "NVAX",
-   "price": 7.73,
-   "changePct": -2.46,
-   "volume": 7635,
-   "relVolume": 0.03,
-   "rsi": 37.2,
+   "symbol": "SVRA",
+   "price": 3.79,
+   "changePct": -1.43,
+   "volume": 15055,
+   "relVolume": 0.05,
+   "rsi": 34.2,
+   "tags": []
+  },
+  {
+   "symbol": "NTLA",
+   "price": 9.84,
+   "changePct": -1.4,
+   "volume": 18835,
+   "relVolume": 0.05,
+   "rsi": 41.1,
    "tags": []
   }
  ],
  "gainers": [
   {
-   "symbol": "ACOR",
-   "tags": [],
+   "symbol": "TANH",
+   "price": 37.0,
+   "changePct": 31.07,
    "volume": 0,
-   "relVolume": null,
-   "rsi": null,
-   "price": 24.83,
-   "changePct": 3656.43
+   "relVolume": 0.0,
+   "rsi": 38.4,
+   "tags": []
   },
   {
-   "symbol": "AGXI",
-   "price": 43.63,
-   "changePct": 34.25,
-   "volume": 1600,
-   "relVolume": 9.04,
-   "rsi": null,
+   "symbol": "SLNHP",
+   "price": 10.68,
+   "changePct": 22.76,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 47.3,
+   "tags": []
+  },
+  {
+   "symbol": "MEI",
+   "price": 5.31,
+   "changePct": 22.63,
+   "volume": 37755,
+   "relVolume": 0.69,
+   "rsi": 29.0,
    "tags": [
-    "🔥 Unusual",
+    "Big gainer",
+    "Oversold"
+   ]
+  },
+  {
+   "symbol": "FFTT",
+   "price": 5.12,
+   "changePct": 16.21,
+   "volume": 6404,
+   "relVolume": 2.31,
+   "rsi": 60.1,
+   "tags": []
+  },
+  {
+   "symbol": "FVN",
+   "price": 13.8,
+   "changePct": 16.16,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 67.7,
+   "tags": []
+  },
+  {
+   "symbol": "NRGD",
+   "price": 16.06,
+   "changePct": 14.45,
+   "volume": 200,
+   "relVolume": 0.83,
+   "rsi": 58.5,
+   "tags": [
     "Big gainer"
    ]
   },
   {
-   "symbol": "VNDA",
-   "price": 5.59,
-   "changePct": 30.91,
-   "volume": 154465,
-   "relVolume": 2.18,
-   "rsi": 73.0,
+   "symbol": "SPWR",
+   "price": 8.27,
+   "changePct": 13.73,
+   "volume": 1377,
+   "relVolume": 0.05,
+   "rsi": 85.2,
    "tags": [
-    "🔥 Unusual",
     "Big gainer",
     "Overbought"
    ]
   },
   {
-   "symbol": "FEIM",
-   "price": 79.4,
-   "changePct": 30.72,
-   "volume": 7566,
-   "relVolume": 0.98,
-   "rsi": 67.4,
+   "symbol": "OILD",
+   "price": 34.26,
+   "changePct": 13.37,
+   "volume": 500,
+   "relVolume": 2.67,
+   "rsi": 53.9,
+   "tags": []
+  },
+  {
+   "symbol": "TGRZ",
+   "price": 10.18,
+   "changePct": 13.24,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 1.9,
    "tags": [
-    "Big gainer"
+    "Oversold"
    ]
   },
   {
-   "symbol": "BIOA",
-   "price": 6.75,
-   "changePct": 26.11,
-   "volume": 13205,
-   "relVolume": 0.34,
-   "rsi": 63.4,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "MATW",
-   "price": 20.11,
-   "changePct": 19.21,
-   "volume": 27196,
-   "relVolume": 0.7,
-   "rsi": 57.1,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "AVL",
-   "price": 30.16,
-   "changePct": 16.76,
-   "volume": 2878,
-   "relVolume": 0.39,
-   "rsi": 52.8,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "GLUE",
-   "price": 11.27,
-   "changePct": 16.61,
-   "volume": 62134,
-   "relVolume": 0.7,
-   "rsi": 60.0,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "AVGU",
-   "price": 23.47,
-   "changePct": 16.45,
-   "volume": 100,
-   "relVolume": 0.05,
-   "rsi": 51.4,
-   "tags": [
-    "Big gainer"
-   ]
-  },
-  {
-   "symbol": "AVGG",
-   "price": 18.45,
-   "changePct": 16.39,
-   "volume": 393,
-   "relVolume": 0.18,
-   "rsi": 52.0,
-   "tags": [
-    "Big gainer"
-   ]
+   "symbol": "DUOG",
+   "price": 62.96,
+   "changePct": 12.72,
+   "volume": 0,
+   "relVolume": 0.0,
+   "rsi": 55.2,
+   "tags": []
   }
  ],
  "losers": [
   {
-   "symbol": "LOVE",
-   "price": 6.25,
-   "changePct": -46.72,
-   "volume": 17115,
-   "relVolume": 2.2,
-   "rsi": 14.2,
+   "symbol": "AGXI",
+   "price": 23.12,
+   "changePct": -32,
+   "volume": 7647,
+   "relVolume": 43.2,
+   "rsi": null,
    "tags": [
     "🔥 Unusual",
-    "Big drop",
-    "Oversold"
+    "Big drop"
    ]
   },
   {
-   "symbol": "NACB",
-   "tags": [],
-   "volume": 0,
+   "symbol": "GMEC",
+   "price": 21.7,
+   "changePct": -25.18,
+   "volume": 100,
    "relVolume": null,
-   "rsi": null,
-   "price": 35.02,
-   "changePct": -41.63
-  },
-  {
-   "symbol": "BIRK",
-   "price": 26.35,
-   "changePct": -18.92,
-   "volume": 161035,
-   "relVolume": 1.47,
-   "rsi": 25.1,
+   "rsi": 0.0,
    "tags": [
     "Big drop",
     "Oversold"
    ]
   },
   {
-   "symbol": "TBXU",
-   "price": 44.84,
-   "changePct": -18.3,
-   "volume": 0,
-   "relVolume": 0.0,
-   "rsi": 95.4,
+   "symbol": "RGT",
+   "price": 11.61,
+   "changePct": -25.12,
+   "volume": 3374,
+   "relVolume": 9.85,
+   "rsi": 75.3,
    "tags": [
     "Overbought"
    ]
   },
   {
-   "symbol": "TSMX",
-   "price": 37.39,
-   "changePct": -17.72,
-   "volume": 2719,
-   "relVolume": 0.36,
-   "rsi": 33.5,
+   "symbol": "FTGC",
+   "price": 20.9,
+   "changePct": -25.04,
+   "volume": 18897,
+   "relVolume": 0.81,
+   "rsi": 10.8,
    "tags": [
-    "Big drop"
-   ]
-  },
-  {
-   "symbol": "TECL",
-   "price": 93.17,
-   "changePct": -16.47,
-   "volume": 4440,
-   "relVolume": 0.28,
-   "rsi": 35.4,
-   "tags": [
-    "Big drop"
-   ]
-  },
-  {
-   "symbol": "AIBU",
-   "price": 39.68,
-   "changePct": -16.26,
-   "volume": 0,
-   "relVolume": 0.0,
-   "rsi": 29.4,
-   "tags": [
+    "Big drop",
     "Oversold"
    ]
   },
   {
-   "symbol": "FNGG",
-   "price": 169.13,
-   "changePct": -16.12,
-   "volume": 0,
-   "relVolume": 0.0,
-   "rsi": 43.3,
-   "tags": []
-  },
-  {
-   "symbol": "CIEG",
-   "price": 14.7,
-   "changePct": -15.63,
-   "volume": 957,
-   "relVolume": 0.02,
-   "rsi": 90.6,
+   "symbol": "GMEU",
+   "price": 6.73,
+   "changePct": -23.17,
+   "volume": 8096,
+   "relVolume": 0.34,
+   "rsi": 27.5,
    "tags": [
-    "Big gainer",
-    "Overbought"
+    "Big drop",
+    "Oversold"
    ]
   },
   {
-   "symbol": "TTXU",
-   "price": 19.81,
-   "changePct": -15.5,
-   "volume": 516,
-   "relVolume": 1.53,
-   "rsi": 38.9,
-   "tags": []
+   "symbol": "JOUT",
+   "price": 32.91,
+   "changePct": -21.77,
+   "volume": 282,
+   "relVolume": 0.2,
+   "rsi": 19.1,
+   "tags": [
+    "Big drop",
+    "Oversold"
+   ]
+  },
+  {
+   "symbol": "ATEX",
+   "price": 90.0,
+   "changePct": -17.19,
+   "volume": 3005,
+   "relVolume": 0.17,
+   "rsi": 48.3,
+   "tags": [
+    "Big drop"
+   ]
   }
  ],
  "oversold": [
   {
    "symbol": "CRM",
-   "price": 173.1,
-   "changePct": -0.92,
-   "volume": 44520,
-   "relVolume": 0.11,
-   "rsi": 27.4,
+   "price": 167.51,
+   "changePct": -1.12,
+   "volume": 25356,
+   "relVolume": 0.06,
+   "rsi": 24.9,
+   "tags": [
+    "Oversold"
+   ]
+  },
+  {
+   "symbol": "BAC",
+   "price": 45.14,
+   "changePct": -0.33,
+   "volume": 344398,
+   "relVolume": 0.13,
+   "rsi": 25.4,
+   "tags": [
+    "Oversold"
+   ]
+  },
+  {
+   "symbol": "UBER",
+   "price": 60.56,
+   "changePct": 0.03,
+   "volume": 147177,
+   "relVolume": 0.18,
+   "rsi": 29.0,
+   "tags": [
+    "Oversold"
+   ]
+  },
+  {
+   "symbol": "WFC",
+   "price": 76.28,
+   "changePct": -0.7,
+   "volume": 20646,
+   "relVolume": 0.04,
+   "rsi": 29.1,
    "tags": [
     "Oversold"
    ]
@@ -1519,21 +1436,10 @@
  "overbought": [
   {
    "symbol": "DIS",
-   "price": 132.41,
-   "changePct": -0.57,
-   "volume": 41077,
-   "relVolume": 0.06,
-   "rsi": 71.8,
-   "tags": [
-    "Overbought"
-   ]
-  },
-  {
-   "symbol": "CSCO",
-   "price": 120.15,
-   "changePct": -0.45,
-   "volume": 99246,
-   "relVolume": 0.1,
+   "price": 132.35,
+   "changePct": -0.07,
+   "volume": 30428,
+   "relVolume": 0.05,
    "rsi": 71.6,
    "tags": [
     "Overbought"
@@ -1541,6 +1447,135 @@
   }
  ],
  "news": [
+  {
+   "headline": "FDA Extends Review Period for Corcept Therapeutics' Relacorilant NDA",
+   "url": "https://www.marketscreener.com/news/corcept-therapeutics-says-fda-extends-relacorilant-review-deadline-by-90-days-to-march-17-ce7850d8d18ef420",
+   "symbols": [
+    "CORT"
+   ],
+   "tags": [
+    "FDA"
+   ],
+   "createdAt": "2026-12-11T14:32:19Z"
+  },
+  {
+   "headline": "EMA Committee Recommends Approval of Moderna's Influenza Vaccine mFlusiva",
+   "url": "https://de.marketscreener.com/boerse-nachrichten/expertenausschuss-der-eu-arzneimittelagentur-befuerwortet-zulassung-von-modernas-grippeimpfstoff-mflu-ce7850d8d18bf224",
+   "symbols": [
+    "MRNA"
+   ],
+   "tags": [
+    "FDA"
+   ],
+   "createdAt": "2026-12-11T13:01:56Z"
+  },
+  {
+   "headline": "Denali Therapeutics Recognized with 2027 New Treatment Award by WORLDSymposium",
+   "url": "https://www.einpresswire.com/article/961707118/worldsymposium-2027-to-recognize-important-achievements-in-therapy-for-lysosomal-diseases",
+   "symbols": [
+    "DNLI"
+   ],
+   "tags": [
+    "FDA"
+   ],
+   "createdAt": "2026-12-11T12:32:22Z"
+  },
+  {
+   "headline": "Chardan Initiates United Therapeutics at Buy With $880 Price Target",
+   "url": "https://www.marketscreener.com/news/chardan-initiates-united-therapeutics-at-buy-with-880-price-target-ce7850d8de80f122",
+   "symbols": [
+    "UTHR"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-11T12:31:53Z"
+  },
+  {
+   "headline": "Regeneron's Pasatru® (garetosmab) Receives Positive CHMP Opinion for FOP Treatment",
+   "url": "https://investor.regeneron.com/news-releases/news-release-details/pasatrur-garetosmab-recommended-eu-approval-chmp-prevent",
+   "symbols": [
+    "REGN"
+   ],
+   "tags": [
+    "FDA"
+   ],
+   "createdAt": "2026-12-11T11:31:35Z"
+  },
+  {
+   "headline": "Revolution Medicines' Daraxonrasib Highlighted in Preclinical Combination Study with VCN-01",
+   "url": "https://www.globenewswire.com/news-release/2026/12/10/3419029/0/en/theriva-biologics-inc-provides-operational-update.html",
+   "symbols": [
+    "RVMD"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T23:02:00Z"
+  },
+  {
+   "headline": "Vanda Pharmaceuticals Rejects Unsolicited Acquisition Proposal from Bausch Health",
+   "url": "https://www.prnewswire.com/news-releases/vanda-pharmaceuticals-rejects-unsolicited-acquisition-proposal-from-bausch-health-302963597.html",
+   "symbols": [
+    "VNDA"
+   ],
+   "tags": [
+    "M&A"
+   ],
+   "createdAt": "2026-12-10T22:32:14Z"
+  },
+  {
+   "headline": "Moderna Executives Execute Stock Unit Conversions",
+   "url": "https://www.rava.com/noticias?ticker=MRNA",
+   "symbols": [
+    "MRNA"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T22:32:06Z"
+  },
+  {
+   "headline": "Pomerantz LLP Announces Investigation into Cytokinetics, Incorporated",
+   "url": "https://www.prnewswire.com/news-releases/investor-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-cytokinetics-incorporated---cytk-302963004.html",
+   "symbols": [
+    "CYTK"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T19:03:02Z"
+  },
+  {
+   "headline": "JP Morgan Raises Biogen Price Target to $375",
+   "url": "https://www.moomoo.com/stock/BIIB-US?chain_id=AN-8eKumNBRgKk.1lf4nk0&global_content=%7B%22promote_id%22%3A13764,%22sub_promote_id%22%3A61,%22f%22%3A%22www.moomoo.com%2Fcommunity%2Ffeed%2Fsk-hynix-000660-kr-so-awesome-keep-it-up-117226815225866%22%7D",
+   "symbols": [
+    "BIIB"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T19:02:37Z"
+  },
+  {
+   "headline": "Morgan Stanley Maintains Overweight Rating on BridgeBio Pharma",
+   "url": "https://www.moomoo.com/ja/news/post/1007217486",
+   "symbols": [
+    "BBIO"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T19:02:36Z"
+  },
+  {
+   "headline": "FDA Grants Fast Track Designation to Combination Therapy Involving Trodelvy",
+   "url": "https://www.biospace.com/press-releases/marengo-therapeutics-granted-fda-fast-track-designation-for-invikafusp-alfa-in-first-line-metastatic-triple-negative-breast-cancer",
+   "symbols": [
+    "GILD"
+   ],
+   "tags": [
+    "FDA"
+   ],
+   "createdAt": "2026-12-10T19:02:14Z"
+  },
+  {
+   "headline": "Gilead Sciences Price Target Increased by Analysts",
+   "url": "https://www.moomoo.com/news/post/1007258900?futusource=nnq_personal_guest",
+   "symbols": [
+    "GILD"
+   ],
+   "tags": [],
+   "createdAt": "2026-12-10T19:02:14Z"
+  },
   {
    "headline": "HSBC Adjusts Price Target on Regeneron Pharmaceuticals to $1,100 From $920",
    "url": "https://www.marketscreener.com/news/hsbc-adjusts-price-target-on-regeneron-pharmaceuticals-to-1-100-from-920-ce7850d8d988f127",
@@ -1607,139 +1642,6 @@
    ],
    "tags": [],
    "createdAt": "2026-12-09T23:03:06Z"
-  },
-  {
-   "headline": "Mizuho Securities Maintains Buy Rating on Cytokinetics",
-   "url": "https://www.moomoo.com/hans/news/post/1007141952/mizuho-securities-maintains-cytokinetics-cytkus-with-buy-rating-maintains-target",
-   "symbols": [
-    "CYTK"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T19:03:00Z"
-  },
-  {
-   "headline": "Madrigal Pharmaceuticals Shares Rise Following Competitor Clinical Trial Delay",
-   "url": "https://news.futunn.com/hk/post/1006929679/this-biotech-s-stock-is-rallying-as-rival-delays-clinical",
-   "symbols": [
-    "MDGL"
-   ],
-   "tags": [
-    "Trial"
-   ],
-   "createdAt": "2026-12-09T19:02:49Z"
-  },
-  {
-   "headline": "Moderna Begins Clinical Testing of Ebola Vaccine in Congo",
-   "url": "https://www.marketscreener.com/news/moderna-begins-clinical-testing-of-ebola-vaccine-in-congo-ce7850dbdb8ef423",
-   "symbols": [
-    "MRNA"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T19:02:22Z"
-  },
-  {
-   "headline": "Oppenheimer Initiates Coverage on United Therapeutics With Outperform Rating",
-   "url": "https://www.marketscreener.com/news/oppenheimer-initiates-coverage-on-united-therapeutics-with-outperform-rating-715-pt-ce7850dbd98dff23",
-   "symbols": [
-    "UTHR"
-   ],
-   "tags": [
-    "Upgrade"
-   ],
-   "createdAt": "2026-12-09T14:33:17Z"
-  },
-  {
-   "headline": "Ionis Pharmaceuticals Reports Positive Phase 3 Results for Ulefnersen in FUS-ALS",
-   "url": "https://www.finanzen.ch/nachrichten/aktien/ionisions-reports-positive-phase-3-results-for-ulefnersen-in-rare-genetic-form-of-als-1036834565",
-   "symbols": [
-    "IONS"
-   ],
-   "tags": [
-    "Trial"
-   ],
-   "createdAt": "2026-12-09T14:33:06Z"
-  },
-  {
-   "headline": "Wells Fargo Maintains Buy Rating on Denali Therapeutics",
-   "url": "https://www.moomoo.com/hans/news/post/1007105441/wells-fargo-maintains-denali-therapeutics-dnlius-with-buy-rating-maintains",
-   "symbols": [
-    "DNLI"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T14:32:44Z"
-  },
-  {
-   "headline": "Sanofi Provides Strategic Update on Financial Outlook Following Insmed Acquisition Agreement",
-   "url": "https://www.finanzen.ch/nachrichten/aktien/sanofi-sees-slightly-lower-business-eps-in-fy27-on-insmed-costs-yet-growth-from-fy28-fy30-1036834662",
-   "symbols": [
-    "INSM"
-   ],
-   "tags": [
-    "M&A",
-    "Earnings"
-   ],
-   "createdAt": "2026-12-09T14:31:39Z"
-  },
-  {
-   "headline": "Capricor Therapeutics Announces New Robustness Analyses for HOPE-3 Trial",
-   "url": "https://www.globenewswire.com/en/news/healthcare/pharmaceuticals?utm_s%E2%80%A6%E2%80%A6%E2%80%A6%E2%80%A6=%5Bobject%2BObject%5Dpage%2F13%2F&utm_content=Trial&utm_creative=622927707353&utm_campaign=Google_Search_Brand_EU_Alpha&utm_term=pandadoc+trial&utm_s=%5Bobject+Object%5D&utm_sourcblog_hubspot_com=%5Bobject+Object%5Dpage%2F3%2F&utm_s25e2258025a625e2258025a625e2025a625e2025a6%5B25e2%5D%5B1%5D%5B25a6%5D%5B25e2%5D%5B0%5D%5B25a6%5D=%5Bobject+Object%5D&utm_s25e2258025a6_campaign25e2258025a625e225a6_campaign25e225a625e2025a6_campaign25e2025a625e225a6_campaign25e225a625e225a6_campaign25e225a625e2025a6_campaign25e2025a625e225a6_campaign25e225a625e225a6_campaign25e225a6=%5Bobject+Object%5Dpage%2F3%2F&utm_se280a6_campaigne280a6e2a6_campaigne2a6e2a6_campaigne2a6e2a6_campaigne2a6e2a6_campaigne2a6e20a6_campaigne20a6%5Be2%5D%5B0%5D%5Ba6_campaign%5D%5Be2%5D%5B0%5D%5Ba6%5D=%5Bobject+Object%5D&utm_se280a6_campaigne280a6e2a6_campaigne2a6e2a6_campaigne2a6e2a6_campaigne2a6e2a6_campaigne2a6e20a6_campaigne20a6%5B2525e2%5D%5B0%5D%5B2525a6_campaign%5D%5B2525e2%5D%5B0%5D%5B2525a6%5D=%5Bobject+Object%5Dpage%2F2%2F&utm_s25e2258025a625e2258025a625e2025a625e2025a6%5B25e2%5D%5B0%5D%5B25a6%5D%5B25e2%5D%5B0%5D%5B25a6%5D=%5Bobject+Object%5D&utm_medium=cpc&utm_sitelink=signup&utm_device=c&utm_placement=&utm_expid=.63-SYht_QWa16tjHOf0eVw.0&utm_source=google&utm_s25e2258025a625e2258025a625e2025a625e2025a6%5B25e2%5D%5B2%5D%5B25a6%5D%5B25e2%5D%5B0%5D%5B25a6%5D=%5Bobject+Object%5D",
-   "symbols": [
-    "CAPR"
-   ],
-   "tags": [
-    "Trial"
-   ],
-   "createdAt": "2026-12-09T14:04:01Z"
-  },
-  {
-   "headline": "CEO and President Najat Khan Sells Shares of Recursion Pharmaceuticals",
-   "url": "https://www.bigstocks.com/filing/0001601830-26-000159",
-   "symbols": [
-    "RXRX"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T14:01:48Z"
-  },
-  {
-   "headline": "Roivant Sciences Hosts 2026 Investor Day with Pipeline and Strategic Updates",
-   "url": "https://www.globenewswire.com/news-release/2026/12/09/3418093/34323/en/roivant-provides-key-updates-at-2026-investor-day-including-early-positive-data-from-phactor-study-completed-enrollment-of-graves-disease-program-for-imvt-1402-and-path-to-6-new-la.html",
-   "symbols": [
-    "ROIV"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T14:01:35Z"
-  },
-  {
-   "headline": "Leerink Partners Downgrades Insmed to Market Perform",
-   "url": "https://www.moomoo.com/hans/news/post/1007116102",
-   "symbols": [
-    "INSM"
-   ],
-   "tags": [
-    "Downgrade"
-   ],
-   "createdAt": "2026-12-09T12:31:54Z"
-  },
-  {
-   "headline": "Amgen Declares First Quarter 2027 Dividend",
-   "url": "https://www.prnewswire.com/news-releases/amgen-announces-2027-first-quarter-dividend-302961155.html",
-   "symbols": [
-    "AMGN"
-   ],
-   "tags": [],
-   "createdAt": "2026-12-09T00:01:53Z"
-  },
-  {
-   "headline": "William Blair Initiates Coverage of Praxis Precision Medicines with Outperform Rating",
-   "url": "https://www.williamblair.com/News/Praxis-Precision-Medicines-Inc-Research-Initiation",
-   "symbols": [
-    "PRAX"
-   ],
-   "tags": [
-    "FDA",
-    "Upgrade"
-   ],
-   "createdAt": "2026-12-08T23:02:40Z"
   }
  ]
 }
